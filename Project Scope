@@ -1,1 +1,27 @@
+In Scope 
 
+Develop a computer vision model to identify potentially cancerous regions and provide confidence scores. 
+
+Develop a web dashboard for medical users to upload images, review AI findings, annotate results, and provide a final verdict. 
+
+Implement backend APIs for authentication, case management, image analysis, and application workflow. 
+
+Implement a database for user accounts, case information, image metadata, model results, and review outcomes. 
+
+Implement secure authentication, role-based access control, and user permissions. 
+
+Maintain audit logs for logins, uploads, reviews, annotations, and other relevant system activity. 
+
+Perform unit and integration testing and deploy a working prototype. 
+
+Out of Scope 
+
+Automated prescribing of cancer treatment/further testing based solely on classifier output 
+
+Storing images (non-metadata), this would require AWS S3, or a large server to hold all the data 
+
+Usage of real-patient data, for this application we will be utilizing synthetic or pre-identified data  
+
+Formal approval of the FDA, deployment in hospitals, HIPAA certificate  
+
+Mobile or tablet application, scoped to desktop app only  
