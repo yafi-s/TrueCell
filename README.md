@@ -1,3 +1,2 @@
-# TrueCell
-CS 3354.008
-Team 2
+# True Cell, Team 2
+
