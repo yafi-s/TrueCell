@@ -1,0 +1,200 @@
+{
+  "architecture": "EfficientNet-B0 (ImageNet-pretrained, fine-tuned)",
+  "specimen": "tissue",
+  "input_size": [
+    256,
+    256
+  ],
+  "classes": [
+    {
+      "id": "lung_aca",
+      "label": "Lung adenocarcinoma",
+      "short": "Lung ACA",
+      "malignant": true,
+      "description": "Malignant glandular epithelial tumour of the lung."
+    },
+    {
+      "id": "lung_scc",
+      "label": "Lung squamous cell carcinoma",
+      "short": "Lung SCC",
+      "malignant": true,
+      "description": "Malignant tumour of squamous epithelial cells of the lung."
+    },
+    {
+      "id": "lung_n",
+      "label": "Benign lung tissue",
+      "short": "Lung benign",
+      "malignant": false,
+      "description": "Normal lung parenchyma; no malignancy identified."
+    },
+    {
+      "id": "colon_aca",
+      "label": "Colon adenocarcinoma",
+      "short": "Colon ACA",
+      "malignant": true,
+      "description": "Malignant glandular tumour of the colonic epithelium."
+    },
+    {
+      "id": "colon_n",
+      "label": "Benign colonic tissue",
+      "short": "Colon benign",
+      "malignant": false,
+      "description": "Normal colonic mucosa; no malignancy identified."
+    }
+  ],
+  "temperature": 1.4429184198379517,
+  "trained_at": "2026-11-14T09:53:04+00:00",
+  "device": "NVIDIA GeForce RTX 3070",
+  "epochs": 8,
+  "seed": 3354,
+  "split_sizes": {
+    "train": 6056,
+    "val": 1308,
+    "test": 1309
+  },
+  "duplicates_dropped": 1280,
+  "images_available": 25000,
+  "images_used": 8690,
+  "groups": 1250,
+  "per_group_cap": 8,
+  "leakage": {
+    "near_copy_threshold": 0.97,
+    "random_split_test_share": 0.6304,
+    "grouped_split_val_share": 0.0061,
+    "val_removed": 8,
+    "grouped_split_test_share": 0.0068,
+    "test_removed": 9
+  },
+  "metrics": {
+    "test_accuracy": 0.9893048128342246,
+    "macro_f1": 0.9893300758217004,
+    "per_class": {
+      "lung_aca": {
+        "precision": 0.9812,
+        "recall": 0.9703,
+        "f1-score": 0.9757,
+        "support": 269.0
+      },
+      "lung_scc": {
+        "precision": 0.969,
+        "recall": 0.9881,
+        "f1-score": 0.9785,
+        "support": 253.0
+      },
+      "lung_n": {
+        "precision": 1.0,
+        "recall": 0.9961,
+        "f1-score": 0.998,
+        "support": 255.0
+      },
+      "colon_aca": {
+        "precision": 1.0,
+        "recall": 0.9929,
+        "f1-score": 0.9964,
+        "support": 281.0
+      },
+      "colon_n": {
+        "precision": 0.996,
+        "recall": 1.0,
+        "f1-score": 0.998,
+        "support": 251.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        261,
+        8,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        250,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        254,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        279,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        251
+      ]
+    ],
+    "temperature": 1.4429,
+    "ece_before_calibration": 0.0055,
+    "ece_after_calibration": 0.0125,
+    "threshold": 0.9,
+    "share_meeting_threshold": 0.9481,
+    "accuracy_meeting_threshold": 1.0,
+    "accuracy_below_threshold": 0.7941,
+    "grayscale_test_accuracy": 0.6868,
+    "best_val_macro_f1": 0.9793,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.49876176646591963,
+        "val_acc": 0.9594801068305969,
+        "val_macro_f1": 0.9598544550181408
+      },
+      {
+        "epoch": 2,
+        "loss": 0.059441395903613956,
+        "val_acc": 0.9678899049758911,
+        "val_macro_f1": 0.9678602168694376
+      },
+      {
+        "epoch": 3,
+        "loss": 0.027845626861186724,
+        "val_acc": 0.9755351543426514,
+        "val_macro_f1": 0.9755899623890235
+      },
+      {
+        "epoch": 4,
+        "loss": 0.024404229704368136,
+        "val_acc": 0.9793577790260315,
+        "val_macro_f1": 0.9793241907671966
+      },
+      {
+        "epoch": 5,
+        "loss": 0.01447039550929078,
+        "val_acc": 0.9770641922950745,
+        "val_macro_f1": 0.9771684423606943
+      },
+      {
+        "epoch": 6,
+        "loss": 0.00827366408172723,
+        "val_acc": 0.9732415676116943,
+        "val_macro_f1": 0.9732411852796116
+      },
+      {
+        "epoch": 7,
+        "loss": 0.004596325477506459,
+        "val_acc": 0.9732415676116943,
+        "val_macro_f1": 0.9733346789392474
+      },
+      {
+        "epoch": 8,
+        "loss": 0.00513716125781611,
+        "val_acc": 0.9762997031211853,
+        "val_macro_f1": 0.9764183128690282
+      }
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+.patient.narrow {
+  width: min(980px, calc(100% - 48px));
+}
+
+.patient-hero {
+  padding: 24px 0 36px;
+}
+
+.patient-hero h1 {
+  font-size: 64px;
+  margin: 12px 0 14px;
+}
+
+.patient-hero p {
+  max-width: 560px;
+  font-size: 16px;
+}
+
+.patient-cases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.result-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line-2);
+  background: var(--surface-1);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.result-card.ready {
+  grid-template-columns: 200px 1fr;
+}
+
+.result-card.ready:hover {
+  border-color: var(--line-3);
+  transform: translateY(-1px);
+}
+
+.result-card img {
+  width: 200px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r);
+}
+
+.result-card h2 {
+  font-size: 28px;
+  margin: 10px 0 6px;
+}
+
+.result-card .btn {
+  margin-top: 14px;
+}
+
+.result-card.malignant {
+  background: linear-gradient(120deg, rgba(255, 79, 122, 0.08), var(--surface-1) 55%);
+}
+
+.result-card.benign {
+  background: linear-gradient(120deg, rgba(51, 214, 166, 0.08), var(--surface-1) 55%);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 300px;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.timeline li.done {
+  color: var(--text);
+}
+
+.tl-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-3);
+}
+
+.timeline li.done .tl-dot {
+  background: var(--mint);
+  border-color: var(--mint);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+.patient-title {
+  font-size: 40px;
+  margin-bottom: 24px;
+}
+
+.verdict {
+  padding: 36px;
+  border-radius: var(--r-xl);
+  margin-bottom: 36px;
+}
+
+.verdict.malignant {
+  background: var(--green-panel);
+}
+
+.verdict.benign {
+  background: var(--green-panel);
+}
+
+.verdict h1 {
+  font-size: 44px;
+  margin: 14px 0 22px;
+  max-width: 760px;
+}
+
+.verdict-label {
+  display: inline-flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 14px;
+}
+
+.verdict-label strong {
+  font-weight: 500;
+}
+
+.patient-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.patient-h3 {
+  font-size: 13px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  margin: 0 0 10px;
+}
+
+.summary {
+  font-size: 18px;
+  line-height: 1.55;
+  margin-bottom: 30px;
+}
+
+.patient-notes {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.patient-notes li {
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.patient-notes p {
+  margin-bottom: 6px;
+}
+
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r);
+  border: 1px solid var(--line-2);
+}
+
+.patient-figure {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.patient-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.patient-actions p {
+  max-width: 620px;
+}
+
+.patient-timeline {
+  margin-top: 28px;
+}
+
+.patient-timeline summary {
+  cursor: pointer;
+  margin-bottom: 14px;
+  font-size: 13px;
+}

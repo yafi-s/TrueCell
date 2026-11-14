@@ -1,0 +1,488 @@
+/* The slide is a stack of four equally sized panes. Flat, they read as one image
+   with overlays. As --spread goes to 1 the rig tilts and the panes separate in
+   depth, the way scale.com explodes its imagery into outlined glass layers. */
+
+.slide {
+  --gap: 130px;
+  --shift: 60px;
+  position: relative;
+  width: 100%;
+  perspective: 2200px;
+  user-select: none;
+  -webkit-user-select: none;
+  perspective-origin: 50% 40%;
+}
+
+.slide-rig {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--aspect);
+  transform-style: preserve-3d;
+  transform: scale(calc(1 - var(--spread) * 0.22)) rotateX(calc(var(--spread) * 14deg))
+    rotateY(calc(var(--spread) * -34deg)) rotateZ(calc(var(--spread) * 2deg));
+  transition: transform 0.7s var(--ease);
+}
+
+.pane {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--spread) * 14px + 6px);
+  transform: translateZ(calc((var(--i) - var(--center, 1.5)) * var(--gap) * var(--spread)))
+    translateX(calc((var(--i) - var(--center, 1.5)) * var(--shift) * var(--spread)));
+  transition: transform 0.7s var(--ease), opacity 0.35s, border-color 0.4s, background 0.4s, box-shadow 0.4s;
+  overflow: hidden;
+}
+
+.slide.is-stacked .pane {
+  border: 1px solid rgba(255, 255, 255, calc(0.15 + var(--spread) * 0.65));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 30px 80px rgba(0, 0, 0, calc(var(--spread) * 0.5));
+}
+
+.slide.is-stacked .pane-overlay {
+  background: rgba(10, 12, 14, calc(var(--spread) * 0.28));
+}
+
+.pane-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.slide.is-stacked .pane-image img {
+  filter: brightness(calc(1 - var(--spread) * 0.25)) saturate(calc(1 - var(--spread) * 0.15));
+}
+
+.pane-overlay {
+  pointer-events: none;
+}
+
+.pane-review {
+  pointer-events: auto;
+}
+
+.slide.is-stacked .pane-review {
+  pointer-events: none;
+}
+
+.pane-review {
+  touch-action: none;
+}
+
+.pane-review.cursor-draw {
+  cursor: crosshair;
+}
+
+.pane-review.cursor-cell,
+.pane-review.cursor-pointer {
+  cursor: pointer;
+}
+
+.pane-label {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 3px 7px;
+  border-radius: 5px;
+  opacity: calc((var(--spread) - 0.5) * 2);
+  transition: opacity 0.3s;
+}
+
+.pane-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse at 40% 50%, #000 0%, transparent 70%);
+  opacity: calc(var(--spread) * 0.5);
+}
+
+/* ---------------------------------------------------------------- cells */
+
+.cells {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cell .halo {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.45);
+  stroke-width: 4.5px;
+}
+
+.cell .line {
+  fill: transparent;
+  stroke-width: 1.8px;
+  stroke-linejoin: round;
+  transition: fill 0.2s, stroke 0.2s;
+}
+
+.cell.suspicious .line {
+  stroke: #ff4f7a;
+}
+
+.cell.benign .line {
+  stroke: #33d6a6;
+}
+
+.cell .vertex {
+  fill: #fff;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.slide.is-stacked .cell .halo {
+  stroke: transparent;
+}
+
+.slide.is-stacked .cell .line {
+  stroke: #fff;
+}
+
+.slide.is-stacked .cell .vertex {
+  opacity: 0.95;
+}
+
+.cell.hot .line {
+  stroke: #fff;
+  fill: rgba(255, 255, 255, 0.18);
+  stroke-width: 2.4px;
+}
+
+.region-tag {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 6px));
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  background: rgba(10, 10, 12, 0.82);
+  color: #8ff0cb;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.region-tag.suspicious {
+  color: #ff9db4;
+}
+
+.region-tag.hot {
+  background: #fff;
+  color: #000;
+}
+
+.region-tag .tag-hint {
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.slide.is-stacked .region-tag {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* ---------------------------------------------------------------- attention */
+
+.heatmap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  transition: opacity 0.3s;
+}
+
+.slide.is-stacked .heatmap {
+  mix-blend-mode: normal;
+}
+
+/* ---------------------------------------------------------------- review marks */
+
+.mark {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  pointer-events: none;
+}
+
+.mark:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+.mark.hovered,
+.mark.selected {
+  z-index: 5;
+}
+
+.mark.hovered {
+  color: #fff;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+}
+
+.has-note {
+  margin-left: 5px;
+  opacity: 0.6;
+}
+
+.mark-text {
+  position: absolute;
+  left: 22px;
+  top: 10px;
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(10, 10, 12, 0.92);
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: normal;
+  z-index: 2;
+}
+
+.mark.box .mark-text {
+  left: -1px;
+  top: calc(100% + 6px);
+}
+
+.mark.point {
+  width: 0;
+  height: 0;
+}
+
+.mark .square {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.mark .square::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.mark-label {
+  position: absolute;
+  left: 22px;
+  top: -9px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  line-height: 16px;
+  background: rgba(10, 10, 12, 0.85);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.mark.box {
+  border: 1.5px dashed rgba(255, 255, 255, 0.95);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.mark.box .mark-label {
+  left: -1px;
+  top: -22px;
+}
+
+.mark .corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: currentColor;
+  border-style: solid;
+  border-width: 0;
+}
+
+.mark .corner.tl {
+  left: -3px;
+  top: -3px;
+  border-left-width: 3px;
+  border-top-width: 3px;
+}
+
+.mark .corner.tr {
+  right: -3px;
+  top: -3px;
+  border-right-width: 3px;
+  border-top-width: 3px;
+}
+
+.mark .corner.bl {
+  left: -3px;
+  bottom: -3px;
+  border-left-width: 3px;
+  border-bottom-width: 3px;
+}
+
+.mark .corner.br {
+  right: -3px;
+  bottom: -3px;
+  border-right-width: 3px;
+  border-bottom-width: 3px;
+}
+
+.mark.selected {
+  color: var(--mint);
+}
+
+.mark.box.selected {
+  border-color: var(--mint);
+}
+
+.mark.selected .mark-label {
+  background: var(--mint);
+  color: #000;
+}
+
+.mark.draft {
+  color: var(--amber);
+}
+
+.draft-box {
+  position: absolute;
+  border: 1.5px solid var(--amber);
+  background: rgba(255, 181, 71, 0.12);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+
+/* ---------------------------------------------------------------- scroll scrub
+   Driven every frame by smoothed CSS variables that an ancestor writes, so no
+   transitions (they would restart each frame and lag behind the scroll).
+     --spread  0..1  shared peel progress. Each pane turns it into its own local
+                     progress with inline --delay / --dur, so with a stagger the
+                     layers separate one at a time.
+     --tilt    0..1  how far the rig lies back into an isometric view
+                     (defaults to --spread).
+     --turn   -1..1  in-plane rotation: +1 turns the stack's front edge toward
+                     the left, -1 toward the right (defaults to --spread).
+     --recede  0..1  thins the attention map and glass tint so the layers
+                     beneath read through (optional, defaults to 0).
+   Panes lift straight up off the smear, which stays at the bottom:
+   z = slot * gap * local progress. */
+
+.slide.is-scrub {
+  --gap: 124px;
+}
+
+.slide.is-scrub .slide-rig,
+.slide.is-scrub .pane {
+  transition: none;
+  will-change: transform;
+}
+
+.slide.is-scrub .slide-rig {
+  --tl: var(--tilt, var(--spread));
+  --tn: var(--turn, var(--spread));
+  /* Lie back and turn; sink as it tilts so the separated stack ends up centred. */
+  transform: scale(calc(1 - var(--tl) * 0.24)) rotateX(calc(var(--tl) * 50deg)) rotateZ(calc(var(--tn) * -22deg))
+    translateZ(calc(var(--tl) * var(--gap) * -1.5));
+}
+
+.slide.is-scrub .pane {
+  --t: clamp(0, calc((var(--spread) - var(--delay, 0)) / var(--dur, 1)), 1);
+  --e: calc(var(--t) * var(--t) * (3 - 2 * var(--t)));
+  transform: translateZ(calc(var(--i) * var(--gap) * var(--e)));
+  border-radius: calc(var(--tilt, var(--spread)) * 12px + 6px);
+  border-width: 1.5px;
+  border-color: rgba(255, 255, 255, calc(0.12 + var(--e) * 0.68));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+.slide.is-scrub .pane-overlay {
+  background: rgba(10, 12, 14, calc(var(--e) * 0.2 * (1 - var(--recede, 0) * 0.5)));
+}
+
+/* The smear dims while the layers above it are explained, then is shown as-is. */
+.slide.is-scrub .pane-image img {
+  filter: none;
+}
+
+.slide.is-scrub .pane-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--tilt, var(--spread)) * 0.34 * (1 - var(--e)));
+  pointer-events: none;
+}
+
+/* Attention: invisible while flat; the map fades in on its own pane only. */
+.slide.is-scrub .pane-attention {
+  background: rgba(8, 9, 11, calc(var(--e) * 0.32 * (1 - var(--recede, 0) * 0.5)));
+}
+
+.slide.is-scrub .heatmap {
+  opacity: calc(var(--heat, 0.7) * var(--e) * (1 - var(--recede, 0) * 0.55));
+  filter: saturate(1.15) brightness(1.15);
+  transition: none;
+}
+
+.slide.is-scrub .pane-dots {
+  opacity: calc(var(--e) * 0.45);
+}
+
+/* A dark halo keeps the white outlines legible once the smear beneath brightens. */
+.slide.is-scrub .cell .halo {
+  stroke: rgba(0, 0, 0, calc(var(--e) * 0.32));
+}
+
+.slide.is-scrub .cell .vertex {
+  opacity: calc(0.2 + var(--e) * 0.75);
+  transition: none;
+}
+
+.slide.is-scrub .region-tag {
+  font-size: 12px;
+  background: rgba(10, 10, 12, 0.55);
+  opacity: calc((var(--e) - 0.4) * 2.2);
+}
+
+/* Labels and review marks are foreshortened once the stack lies back; enlarge them. */
+.slide.is-scrub .pane-label {
+  font-size: 13px;
+  padding: 4px 8px;
+  opacity: calc((var(--e) - 0.3) * 1.8);
+  transition: none;
+}
+
+.slide.is-scrub .mark.point {
+  scale: calc(1 + var(--e) * 0.35);
+}
+
+.slide.is-scrub .mark-label {
+  font-size: 12px;
+}
+
+.slide.is-scrub .mark.box .mark-label {
+  top: calc(100% + 6px);
+}

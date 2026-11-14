@@ -1,0 +1,453 @@
+.landing {
+  padding-bottom: 14px;
+}
+
+/* ---------------------------------------------------------------- hero */
+
+.hero {
+  padding: 0 14px;
+}
+
+.hero-inner {
+  position: relative;
+  height: calc(100vh - var(--topbar) - 14px);
+  min-height: 560px;
+  border-radius: var(--r-lg);
+  background: #000;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.9), transparent 62%);
+  opacity: 0.35;
+}
+
+.hero h1 {
+  position: relative;
+  font-size: clamp(44px, 6.2vw, 84px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.hero-sub {
+  position: relative;
+  max-width: 620px;
+  margin-top: 26px;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.hero-eyebrow {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.scroll-cue {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.scroll-cue span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+}
+
+/* ---------------------------------------------------------------- layers
+   Scroll choreography (timeline in Landing.tsx). Everything is driven by CSS
+   variables that useScrollScrub writes on .layers-stage every frame:
+     --x      stack position: 0 centre, +1 right, -1 left
+     --tilt   0..1 turn into 3D (also retires the intro)
+     --spread 0..1 staggered peel; legend entries light up from the same value */
+
+.layers {
+  height: 560vh;
+  position: relative;
+}
+
+.layers-sticky {
+  position: sticky;
+  top: var(--topbar);
+  height: calc(100vh - var(--topbar));
+  overflow: hidden;
+}
+
+.layers-stage {
+  --travel: 19vw; /* how far the stack moves off centre */
+  --drift: 14vw; /* how far the legend slides with it */
+  position: relative;
+  height: 100%;
+}
+
+.layers-slide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(50vw, calc((100vh - var(--topbar) - 300px) * var(--ar)));
+  transform: translate(-50%, -50%)
+    translate(calc(var(--x) * var(--travel)), calc((1 - var(--tilt)) * -66px - var(--tilt) * 10px));
+  will-change: transform;
+}
+
+.layers-intro {
+  position: absolute;
+  left: 50%;
+  bottom: max(28px, 4.5vh);
+  width: min(660px, 80vw);
+  text-align: center;
+  /* Hands over to the legend: drifts left with it and fades as the stack lies back. */
+  opacity: calc(1 - var(--tilt) * 1.6);
+  transform: translateX(calc(-50% - var(--tilt) * var(--drift) * 0.5));
+  will-change: transform, opacity;
+}
+
+.layers-intro h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  margin-bottom: 12px;
+}
+
+.layers-intro p {
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Legend halves. Each slides with the stack: A in from the left as the stack goes
+   right, out to the left as it crosses back; B follows it in from the right. */
+.layers-panel {
+  position: absolute;
+  top: 50%;
+  width: min(400px, 28vw);
+  will-change: transform, opacity;
+}
+
+.layers-panel.is-a {
+  left: max(40px, 6vw);
+  opacity: calc((var(--x) - 0.55) * 2.4);
+  transform: translateY(-50%) translateX(calc((var(--x) - 1) * var(--drift)));
+}
+
+.layers-panel.is-b {
+  right: max(40px, 6vw);
+  opacity: calc((var(--x) * -1 - 0.55) * 2.4);
+  transform: translateY(-50%) translateX(calc((var(--x) + 1) * var(--drift)));
+}
+
+.layers-panel h3 {
+  margin: 16px 0 30px;
+  font-size: clamp(28px, 2.5vw, 36px);
+}
+
+.layer-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Same local progress as the pane it describes: dim -> full while it separates. */
+.layer-key {
+  --t: clamp(0, calc((var(--spread) - var(--delay, 0)) / var(--dur, 1)), 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: baseline;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--line-2);
+}
+
+.layer-key::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: #fff;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--t));
+}
+
+.layer-key-n {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--mint) calc(var(--t) * 100%), var(--text-3));
+}
+
+.layer-key h4 {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  opacity: calc(0.34 + var(--t) * 0.66);
+}
+
+.layer-key p {
+  grid-column: 2;
+  margin-top: 6px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: calc(0.4 + var(--t) * 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layers-stage {
+    --drift: 0px;
+  }
+}
+
+/* ---------------------------------------------------------------- how */
+
+.how {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 120px 0 140px;
+}
+
+.how h2 {
+  font-size: clamp(36px, 4vw, 56px);
+  margin: 16px 0 56px;
+}
+
+.how-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line-2);
+}
+
+.how-steps li {
+  padding: 22px 22px 0 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.how-steps li + li {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+
+.how-steps .mono {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.how-steps h3 {
+  font-size: 22px;
+}
+
+.how-steps p {
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* ---------------------------------------------------------------- green stat */
+
+.stat {
+  height: 200vh;
+  position: relative;
+}
+
+.stat-sticky {
+  position: sticky;
+  top: calc(var(--topbar) + 40px);
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  align-items: center;
+  gap: 0;
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  min-height: 520px;
+}
+
+.stat-tile {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  margin-right: -60px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.stat-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: grayscale(0.25) contrast(1.05);
+}
+
+.stat-marker {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 1.5px solid #fff;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  animation: marker-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes marker-pulse {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.stat-card {
+  background: var(--green-panel);
+  border-radius: var(--r-lg);
+  padding: 64px 64px 56px 120px;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.stat-words {
+  font-size: clamp(32px, 3.4vw, 50px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.stat-words span {
+  color: rgba(255, 255, 255, 0.28);
+  transition: color 0.35s;
+}
+
+.stat-words span.lit {
+  color: #fff;
+}
+
+.stat-caveat {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- entry */
+
+.entry {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.entry-card {
+  text-align: left;
+  display: grid;
+  gap: 12px;
+  padding: 32px;
+  min-height: 240px;
+  align-content: start;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-2);
+  background: var(--surface-1);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.entry-card:hover {
+  border-color: var(--line-3);
+  background: var(--surface-2);
+}
+
+.entry-card h3 {
+  font-size: 32px;
+}
+
+.entry-card p {
+  color: var(--text-2);
+  font-size: 15px;
+  max-width: 380px;
+}
+
+.entry-go {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------- paper */
+
+.paper {
+  margin: 0 14px;
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  color: #000;
+  padding: 120px 8% 28px;
+}
+
+.paper-inner {
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+.paper h2 {
+  font-size: clamp(40px, 5vw, 72px);
+  letter-spacing: -0.035em;
+}
+
+.paper h2 span {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.paper .btn.primary {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+.paper-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 110px;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.5);
+}

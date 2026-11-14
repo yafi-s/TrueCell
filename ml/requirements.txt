@@ -1,0 +1,10 @@
+# Install PyTorch for your GPU first, e.g. (CUDA 12.8):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch>=2.5
+torchvision>=0.20
+kagglehub>=0.3
+numpy
+pillow
+opencv-python-headless
+scikit-learn
+pytest

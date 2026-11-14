@@ -1,0 +1,132 @@
+.model-head-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tile {
+  display: grid;
+  gap: 4px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+}
+
+.tile-v {
+  font-size: 34px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.tile.warn {
+  background: var(--green-panel);
+  border-color: var(--green-panel-2);
+}
+
+.model-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.model-side {
+  display: grid;
+  gap: 14px;
+}
+
+.model-card {
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+}
+
+.model-card h3 {
+  font-size: 20px;
+}
+
+.confusion {
+  border-collapse: separate;
+  border-spacing: 4px;
+  width: 100%;
+}
+
+.confusion th {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-2);
+  padding: 6px;
+  text-align: center;
+}
+
+.confusion tbody th {
+  text-align: right;
+}
+
+.confusion td {
+  height: 54px;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 15px;
+  color: var(--text-3);
+}
+
+.confusion td.diag {
+  background: rgba(79, 224, 164, calc(0.08 + var(--w) * 0.5));
+  color: #fff;
+}
+
+.confusion td.off {
+  background: rgba(255, 111, 91, calc(0.15 + var(--w) * 2));
+  color: #fff;
+}
+
+.per-class td:not(:first-child),
+.per-class th:not(:first-child) {
+  text-align: right;
+}
+
+.split {
+  display: flex;
+  gap: 3px;
+  height: 44px;
+}
+
+.split > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-3);
+  font-size: 11px;
+}
+
+.split > div:first-child {
+  background: var(--green-panel);
+}
+
+.limits ul,
+.tradeoffs {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.tradeoffs strong {
+  color: var(--text);
+  font-weight: 500;
+}
