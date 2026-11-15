@@ -1,0 +1,3488 @@
+/* TrueCell class presentation.
+   Same design language as the app (frontend/src/styles/base.css): black canvas,
+   Geist + Geist Mono, mono eyebrows with a triangle marker, hairline outlines,
+   a deep green accent panel and a pale grey closing panel. Slides are drawn on a
+   fixed 1920 x 1080 stage that deck.js scales to the window. */
+
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url(assets/fonts/geist-latin-wght-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url(assets/fonts/geist-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url(assets/fonts/geist-mono-latin-wght-normal.woff2) format('woff2');
+}
+
+:root {
+  --bg: #000;
+  --surface-1: #0a0a0b;
+  --surface-2: #111113;
+  --surface-3: #18181b;
+  --surface-4: #222226;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --line-3: rgba(255, 255, 255, 0.32);
+  --text: #fff;
+  --text-2: rgba(255, 255, 255, 0.66);
+  --text-3: rgba(255, 255, 255, 0.42);
+  --text-4: rgba(255, 255, 255, 0.26);
+  --green-panel: #1b3a2b;
+  --green-panel-2: #224a37;
+  --mint: #4fe0a4;
+  --mint-dim: rgba(79, 224, 164, 0.14);
+  --amber: #ffb547;
+  --amber-dim: rgba(255, 181, 71, 0.13);
+  --coral: #ff6f5b;
+  --coral-dim: rgba(255, 111, 91, 0.13);
+  --pink: #ff4f7a;
+  --sky: #7cc4ff;
+  --paper: #ebebeb;
+  --font: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --r-sm: 10px;
+  --r: 14px;
+  --r-lg: 22px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --topbar: 76px;
+  --pad: 120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+::selection {
+  background: var(--mint);
+  color: #000;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------------- stage */
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  background: #000;
+  overflow: hidden;
+}
+
+.deck-loading .stage {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- top bar (mirrors the app's) */
+
+.topbar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  height: var(--topbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px 0 36px;
+  background: rgba(0, 0, 0, 0.82);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.topbar-right {
+  gap: 14px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-word {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.topbar-nav span {
+  padding: 7px 13px;
+  border-radius: 9px;
+  color: var(--text-3);
+  font-size: 17px;
+  transition: color 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.topbar-nav span.active {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.flag {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px dashed var(--line-3);
+  color: var(--text-3);
+}
+
+.counter {
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  min-width: 74px;
+  text-align: right;
+}
+
+.counter b {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.persona {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 52px;
+  padding: 0 18px 0 9px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-1);
+  min-width: 270px;
+}
+
+.persona.swap .persona-inner {
+  animation: pop-in 0.45s var(--ease);
+}
+
+.persona-inner {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.persona-meta {
+  display: grid;
+  line-height: 1.15;
+}
+
+.persona-caption {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.persona-name {
+  font-size: 17px;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-4);
+  border: 1px solid var(--line-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--topbar);
+  height: 2px;
+  z-index: 21;
+  background: transparent;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  width: calc(var(--progress, 0) * 100%);
+  background: linear-gradient(90deg, var(--mint), #fff);
+  transition: width 0.7s var(--ease);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------------------------------------------------------------- slides */
+
+.slides {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--topbar);
+  bottom: 0;
+  z-index: 1;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--ease), transform 0.7s var(--ease), visibility 0s linear 0.7s;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.65s var(--ease) 0.1s, transform 0.85s var(--ease) 0.1s, visibility 0s;
+}
+
+.slide.is-leaving {
+  visibility: visible;
+  opacity: 0;
+  transform: translateY(-16px);
+}
+
+.deck.backwards .slide:not(.is-active):not(.is-leaving) {
+  transform: translateY(-16px);
+}
+
+.deck.backwards .slide.is-leaving {
+  transform: translateY(16px);
+}
+
+/* ---------------------------------------------------------------- shared type */
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  opacity: 0.9;
+}
+
+.eyebrow.plain::before {
+  display: none;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-feature-settings: 'tnum';
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.faint {
+  color: var(--text-3);
+}
+
+.mint {
+  color: var(--mint);
+}
+
+.amber {
+  color: var(--amber);
+}
+
+.head {
+  position: absolute;
+  left: var(--pad);
+  top: 58px;
+  right: var(--pad);
+}
+
+.head h2 {
+  margin-top: 20px;
+  font-size: 72px;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.head h2 .dim {
+  color: var(--text-3);
+}
+
+.lead {
+  font-size: 25px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.chip .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.chip.mint {
+  color: var(--mint);
+  border-color: rgba(79, 224, 164, 0.32);
+  background: var(--mint-dim);
+}
+
+.chip.amber {
+  color: var(--amber);
+  border-color: rgba(255, 181, 71, 0.35);
+  background: var(--amber-dim);
+}
+
+.chip.coral {
+  color: var(--coral);
+  border-color: rgba(255, 111, 91, 0.35);
+  background: var(--coral-dim);
+}
+
+.chip.sky {
+  color: var(--sky);
+  border-color: rgba(124, 196, 255, 0.32);
+  background: rgba(124, 196, 255, 0.1);
+}
+
+.chip.plain {
+  text-transform: none;
+  font-family: var(--font);
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+code,
+.code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------- build-in animations
+   Each animated element waits hidden until its slide is active, then plays with
+   its own delay (--d, ms). deck.js fills --d for children of [data-stagger]. */
+
+.slide .rise,
+.slide .fade,
+.slide .pop,
+.slide .grow-x,
+.slide .grow-y {
+  opacity: 0;
+}
+
+.slide.is-active .rise {
+  animation: rise 0.85s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.slide.is-active .fade {
+  animation: fade 0.9s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.slide.is-active .pop {
+  animation: pop 0.7s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.slide.is-active .grow-x {
+  transform-origin: 0 50%;
+  animation: grow-x 0.9s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.slide.is-active .grow-y {
+  transform-origin: 50% 100%;
+  animation: grow-y 0.9s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.slide.is-leaving .rise,
+.slide.is-leaving .fade,
+.slide.is-leaving .pop,
+.slide.is-leaving .grow-x,
+.slide.is-leaving .grow-y {
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow-y {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* SVG strokes that draw themselves (pathLength="1"). */
+.slide .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.slide.is-active .draw {
+  animation: draw 1.1s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.slide.is-leaving .draw {
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+.slide .draw.dashed {
+  stroke-dasharray: none;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A hairline that sweeps across, then the row it heads lights up (layer-key in the app). */
+.keyrow {
+  position: relative;
+  border-top: 1px solid var(--line-2);
+}
+
+.keyrow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: #fff;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.slide.is-active .keyrow::before {
+  animation: sweep 1.1s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.slide.is-leaving .keyrow::before {
+  transform: scaleX(1);
+  animation: none;
+}
+
+.keyrow .keyrow-n {
+  color: var(--text-3);
+  transition: color 0.6s var(--ease);
+}
+
+.slide.is-active .keyrow .keyrow-n {
+  animation: to-mint 0.6s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 1ms + 500ms);
+}
+
+.slide.is-leaving .keyrow .keyrow-n {
+  color: var(--mint);
+}
+
+@keyframes sweep {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes to-mint {
+  to {
+    color: var(--mint);
+  }
+}
+
+/* Words that light up one at a time (the green stat panel in the app). */
+.words span {
+  color: rgba(255, 255, 255, 0.26);
+  transition: color 0.35s;
+}
+
+.words span.lit {
+  color: #fff;
+}
+
+.paper .words span {
+  color: rgba(0, 0, 0, 0.22);
+}
+
+.paper .words span.lit {
+  color: #000;
+}
+
+/* ---------------------------------------------------------------- background textures */
+
+.dots::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.3px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0.9), transparent 62%);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.scanline {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  top: 18%;
+  background: linear-gradient(90deg, transparent, var(--mint), transparent);
+  box-shadow: 0 0 22px var(--mint);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slide.is-active .scanline {
+  animation: scan 2.4s ease-in-out infinite alternate, fade 0.6s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+@keyframes scan {
+  from {
+    top: 16%;
+    opacity: 0.85;
+  }
+  to {
+    top: 84%;
+    opacity: 0.85;
+  }
+}
+
+.marker {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.3);
+  animation: marker-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes marker-pulse {
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+/* ---------------------------------------------------------------- 3D layer stack
+   Ported from the app's LayeredSlide scroll scrub. deck.js drives the same CSS
+   variables over time instead of scroll position:
+     --tilt   0..1 lie back into an isometric view
+     --turn  -1..1 in-plane rotation, fans the stack toward the text
+     --spread 0..1 staggered peel; each pane turns it into its own progress */
+
+.stack {
+  --gap: 124px;
+  position: absolute;
+  perspective: 2200px;
+  perspective-origin: 50% 40%;
+}
+
+.stack-rig {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ar, 4 / 3);
+  transform-style: preserve-3d;
+  transform: scale(calc(1 - var(--tilt, 0) * 0.24)) rotateX(calc(var(--tilt, 0) * 50deg))
+    rotateZ(calc(var(--turn, 0) * -22deg)) translateZ(calc(var(--tilt, 0) * var(--gap) * -1.5));
+  will-change: transform;
+}
+
+.pane {
+  --t: clamp(0, calc((var(--spread, 0) - var(--delay, 0)) / var(--dur, 1)), 1);
+  --e: calc(var(--t) * var(--t) * (3 - 2 * var(--t)));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateZ(calc(var(--i) * var(--gap) * var(--e)));
+  border-radius: calc(var(--tilt, 0) * 14px + 8px);
+  border: 1.5px solid rgba(255, 255, 255, calc(0.12 + var(--e) * 0.68));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 30px 80px rgba(0, 0, 0, 0.4);
+  will-change: transform;
+}
+
+.pane-label {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  font-family: var(--mono);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 5px 10px;
+  border-radius: 6px;
+  opacity: calc((var(--e) - 0.3) * 1.8);
+}
+
+.pane-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 40% 50%, #000 0%, transparent 70%);
+  opacity: calc(var(--e) * 0.45);
+}
+
+/* Legend beside a stack: each entry lights up from the same --spread as its pane. */
+.legend li {
+  --t: clamp(0, calc((var(--spread, 0) - var(--delay, 0)) / var(--dur, 1)), 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  align-items: baseline;
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--line-2);
+}
+
+.legend li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: #fff;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--t));
+}
+
+.legend .n {
+  font-family: var(--mono);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--mint) calc(var(--t) * 100%), var(--text-3));
+}
+
+.legend h4 {
+  font-size: 30px;
+  letter-spacing: -0.01em;
+  opacity: calc(0.34 + var(--t) * 0.66);
+}
+
+.legend p {
+  grid-column: 2;
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 20px;
+  line-height: 1.5;
+  opacity: calc(0.4 + var(--t) * 0.6);
+}
+
+.legend {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ================================================================ slide 1: title */
+
+.s-title .hero {
+  position: absolute;
+  inset: 22px 22px 22px 22px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.s-title .hero-inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.s-title .hero-mark {
+  margin-bottom: 30px;
+}
+
+.s-title .hero-mark svg {
+  width: 74px;
+  height: 74px;
+}
+
+.slide.is-active .hero-mark svg {
+  animation: mark-in 1.4s var(--ease) both;
+}
+
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: rotate(-40deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.s-title h1 {
+  margin-top: 30px;
+  font-size: 124px;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.s-title .hero-sub {
+  max-width: 980px;
+  margin-top: 34px;
+  font-size: 25px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.team {
+  position: absolute;
+  left: 70px;
+  right: 70px;
+  bottom: 62px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid var(--line-2);
+}
+
+.team li {
+  display: grid;
+  gap: 10px;
+  padding: 22px 18px 0 0;
+  align-content: start;
+}
+
+.team li + li {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+
+.team .who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.team .name {
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+.team .part {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ================================================================ slide 2: objective */
+
+.s-objective .problems {
+  position: absolute;
+  left: 1000px;
+  right: var(--pad);
+  top: 74px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.problem {
+  padding-top: 18px;
+}
+
+.problem .keyrow-n {
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.problem h3 {
+  margin: 12px 0 10px;
+  font-size: 30px;
+}
+
+.problem p {
+  color: var(--text-2);
+  font-size: 19.5px;
+  line-height: 1.5;
+}
+
+.objective-stat {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 352px;
+  bottom: 58px;
+  display: grid;
+  grid-template-columns: 0.78fr 1.3fr;
+  align-items: center;
+}
+
+.stat-tile {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  margin-right: -80px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.stat-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: grayscale(0.25) contrast(1.05);
+}
+
+.stat-card {
+  height: 100%;
+  background: var(--green-panel);
+  border-radius: var(--r-lg);
+  padding: 58px 70px 52px 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+}
+
+.stat-card .words {
+  font-size: 46px;
+  line-height: 1.13;
+  letter-spacing: -0.028em;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.pillars li {
+  padding-top: 16px;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.pillars .keyrow-n {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+
+.pillars h4 {
+  margin: 8px 0 6px;
+  font-size: 24px;
+}
+
+.pillars p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 17.5px;
+  line-height: 1.5;
+}
+
+/* ================================================================ slide 3: prototype (layered) */
+
+.s-prototype .intro {
+  position: absolute;
+  left: var(--pad);
+  top: 58px;
+  width: 640px;
+}
+
+.s-prototype .intro h2 {
+  margin: 20px 0 22px;
+  font-size: 72px;
+  letter-spacing: -0.035em;
+}
+
+.s-prototype .legend {
+  position: absolute;
+  left: var(--pad);
+  top: 352px;
+  width: 640px;
+}
+
+.s-prototype .stack {
+  left: 860px;
+  top: 106px;
+  width: 920px;
+}
+
+.smear-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pane-smear::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--tilt, 0) * 0.34 * (1 - var(--e)));
+  pointer-events: none;
+}
+
+.pane-glass {
+  background: rgba(10, 12, 14, calc(var(--e) * 0.2));
+}
+
+.pane-attention {
+  background: rgba(8, 9, 11, calc(var(--e) * 0.32));
+}
+
+.pane-attention .heat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: calc(0.7 * var(--e));
+  filter: saturate(1.15) brightness(1.15);
+}
+
+.cells-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cells-svg .halo {
+  fill: none;
+  stroke: rgba(0, 0, 0, calc(var(--e) * 0.32));
+  stroke-width: 5px;
+}
+
+.cells-svg .line {
+  fill: transparent;
+  stroke: color-mix(in srgb, #fff calc(var(--e) * 100%), var(--pink));
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+}
+
+.cells-svg .line.benign {
+  stroke: color-mix(in srgb, #fff calc(var(--e) * 100%), #33d6a6);
+}
+
+.cells-svg .vertex {
+  fill: #fff;
+  opacity: calc(0.15 + var(--e) * 0.8);
+}
+
+.region-tag {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  font-family: var(--mono);
+  font-size: 15px;
+  background: rgba(10, 10, 12, 0.55);
+  color: #fff;
+  white-space: nowrap;
+  opacity: calc((var(--e) - 0.4) * 2.2);
+}
+
+.mark-box {
+  position: absolute;
+  border: 2px dashed rgba(255, 255, 255, 0.95);
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.mark-box .lbl,
+.mark-pin .lbl {
+  position: absolute;
+  left: -2px;
+  top: calc(100% + 8px);
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 16px;
+  line-height: 22px;
+  background: rgba(10, 10, 12, 0.85);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.mark-pin {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.mark-pin .sq {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.mark-pin .sq::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 1px;
+  background: #fff;
+}
+
+.mark-pin .lbl {
+  left: 20px;
+  top: -12px;
+}
+
+.live-cue {
+  position: absolute;
+  right: 60px;
+  bottom: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--text-3);
+}
+
+.live-cue span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  color: var(--text);
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 0 rgba(79, 224, 164, 0.6);
+  animation: live 1.8s ease-out infinite;
+}
+
+@keyframes live {
+  70% {
+    box-shadow: 0 0 0 12px rgba(79, 224, 164, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 224, 164, 0);
+  }
+}
+
+/* ================================================================ slide 4: demo recap */
+
+.screens {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 270px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line-2);
+}
+
+.screens li {
+  padding: 26px 26px 0 0;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.screens li + li {
+  padding-left: 26px;
+  border-left: 1px solid var(--line);
+}
+
+.screens .shot {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  height: 300px;
+  background: var(--surface-1);
+}
+
+.screens .shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 0%);
+  transform: scale(1.02);
+}
+
+.slide.is-active .screens .shot img {
+  animation: drift 9s ease-out both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+.screens .step-n {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--text-3);
+}
+
+.screens h3 {
+  font-size: 29px;
+}
+
+.screens p {
+  color: var(--text-2);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.fr-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fr-row .chip {
+  height: 26px;
+  font-size: 12.5px;
+  padding: 0 9px;
+}
+
+.footnote {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 44px;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* ================================================================ slide 5: agile */
+
+.agile-why {
+  position: absolute;
+  left: var(--pad);
+  top: 300px;
+  width: 820px;
+}
+
+.agile-why li {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  padding: 22px 0 24px;
+}
+
+.agile-why .keyrow-n {
+  font-family: var(--mono);
+  font-size: 16px;
+}
+
+.agile-why h4 {
+  font-size: 29px;
+}
+
+.agile-why p {
+  grid-column: 2;
+  margin-top: 8px;
+  font-size: 20px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.considered {
+  position: absolute;
+  left: var(--pad);
+  width: 820px;
+  bottom: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.considered .card {
+  padding: 20px 24px;
+  display: grid;
+  gap: 8px;
+}
+
+.considered h4 {
+  font-size: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.considered p {
+  font-size: 18px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+.loop {
+  position: absolute;
+  left: 1040px;
+  top: 150px;
+  width: 760px;
+  height: 760px;
+}
+
+.loop svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.loop .ring {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 1.5;
+}
+
+.loop .ring-dash {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 1;
+  stroke-dasharray: 3 9;
+}
+
+.loop .orbit {
+  transform-origin: 380px 380px;
+}
+
+.slide.is-active .loop .orbit {
+  animation: orbit 8s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loop .comet {
+  fill: none;
+  stroke: url(#comet);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.loop-node {
+  position: absolute;
+  width: 210px;
+  margin-left: -105px;
+  margin-top: -54px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.loop-node .bubble {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--line-3);
+  background: #000;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--mint);
+}
+
+.loop-node h4 {
+  font-size: 26px;
+}
+
+.loop-node p {
+  font-size: 16px;
+  color: var(--text-3);
+  line-height: 1.4;
+}
+
+.loop-center {
+  position: absolute;
+  left: 215px;
+  top: 300px;
+  width: 330px;
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.loop-center h3 {
+  font-size: 40px;
+}
+
+.loop-center p {
+  font-size: 18.5px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+/* ================================================================ slide 6: estimation */
+
+.fp-table {
+  position: absolute;
+  left: var(--pad);
+  top: 290px;
+  width: 860px;
+  border-collapse: collapse;
+  font-size: 22px;
+}
+
+.fp-table th {
+  text-align: left;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.fp-table td {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fp-table td.num,
+.fp-table th.num {
+  text-align: right;
+  font-family: var(--mono);
+  font-feature-settings: 'tnum';
+  width: 130px;
+}
+
+.fp-table td .abbr {
+  margin-left: 10px;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text-3);
+}
+
+.fp-table tr.total td {
+  border-bottom: 0;
+  border-top: 1px solid var(--line-3);
+  font-size: 30px;
+  padding-top: 22px;
+}
+
+.fp-table tr.total td.num {
+  color: var(--mint);
+}
+
+.fp-formula {
+  position: absolute;
+  left: var(--pad);
+  width: 860px;
+  bottom: 60px;
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--text-3);
+  line-height: 1.7;
+}
+
+.fp-formula b {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.metrics {
+  position: absolute;
+  left: 1080px;
+  right: var(--pad);
+  top: 290px;
+  bottom: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+}
+
+.metric {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-2);
+  background: var(--surface-1);
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.metric .label {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.metric .value {
+  font-size: 76px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.metric .value small {
+  font-size: 30px;
+  letter-spacing: -0.01em;
+  margin-left: 6px;
+  color: var(--text-2);
+}
+
+.metric .sub {
+  font-size: 17.5px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+.metric.green {
+  background: var(--green-panel);
+  border-color: var(--green-panel-2);
+}
+
+.metric.green .label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.metric.green .sub {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* ================================================================ slide 7: timeline */
+
+.gantt {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 282px;
+  --label: 470px;
+  --weeks: 10;
+}
+
+.gantt-head,
+.gantt-row {
+  display: grid;
+  grid-template-columns: var(--label) 1fr;
+}
+
+.gantt-weeks {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), 1fr);
+}
+
+.gantt-head .gantt-weeks span {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  padding: 0 0 14px 10px;
+  border-left: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+}
+
+.gantt-head .gantt-weeks span b {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.gantt-head .phase-h {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  text-transform: uppercase;
+  align-self: end;
+  padding-bottom: 14px;
+}
+
+.gantt-row {
+  border-top: 1px solid var(--line);
+  min-height: 118px;
+}
+
+.gantt-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.gantt-label {
+  padding: 22px 30px 18px 0;
+  display: grid;
+  gap: 6px;
+  align-content: center;
+}
+
+.gantt-label .n {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--mint);
+}
+
+.gantt-label h4 {
+  font-size: 26px;
+}
+
+.gantt-label p {
+  font-size: 16.5px;
+  color: var(--text-3);
+}
+
+.gantt-track {
+  position: relative;
+  background-image: linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / var(--weeks)) 100%;
+}
+
+.gantt-bar {
+  position: absolute;
+  top: 50%;
+  height: 54px;
+  margin-top: -27px;
+  left: calc((var(--from) - 1) / var(--weeks) * 100% + 6px);
+  width: calc((var(--to) - var(--from) + 1) / var(--weeks) * 100% - 12px);
+  border-radius: 12px;
+  border: 1px solid rgba(79, 224, 164, 0.45);
+  background: var(--mint-dim);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  color: #a9f2d2;
+  overflow: hidden;
+}
+
+.gantt-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--mint), #fff);
+}
+
+.milestone {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--to) / var(--weeks) * 100%);
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background: #fff;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 5px #000;
+}
+
+.gantt-foot {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 54px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.gantt-foot div {
+  padding-top: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.gantt-foot .label {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.gantt-foot .v {
+  font-size: 27px;
+}
+
+/* ================================================================ slide 8: functional requirements */
+
+.fr-cols {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 300px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.fr-col {
+  padding: 26px 30px 0 0;
+}
+
+.fr-col + .fr-col {
+  padding-left: 30px;
+  border-left: 1px solid var(--line);
+}
+
+.fr-col .keyrow-n {
+  font-family: var(--mono);
+  font-size: 15px;
+}
+
+.fr-col h3 {
+  margin: 12px 0 26px;
+  font-size: 38px;
+}
+
+.fr-list {
+  display: grid;
+  gap: 22px;
+}
+
+.fr-list li {
+  display: grid;
+  gap: 10px;
+}
+
+.fr-list .chip {
+  justify-self: start;
+}
+
+.fr-list p {
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.fr-list p b {
+  color: var(--text);
+  font-weight: 400;
+}
+
+/* ================================================================ slide 9: non-functional */
+
+.nfr-grid {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 282px;
+  bottom: 104px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+}
+
+.nfr {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-2);
+  background: var(--surface-1);
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nfr .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nfr .big {
+  margin-top: auto;
+  font-size: 64px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.nfr .big small {
+  font-size: 26px;
+  color: var(--text-2);
+  letter-spacing: -0.01em;
+}
+
+.nfr h4 {
+  font-size: 26px;
+}
+
+.nfr p {
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.nfr .type {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ================================================================ slide 10: use cases */
+
+.uc-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1004px;
+  overflow: visible;
+}
+
+.uc-svg .actor {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.uc-svg .assoc {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.6;
+}
+
+.uc-svg .boundary {
+  fill: rgba(255, 255, 255, 0.015);
+  stroke: var(--line-3);
+  stroke-width: 1.5;
+}
+
+.uc-svg .ellipse {
+  fill: var(--mint-dim);
+  stroke: rgba(79, 224, 164, 0.6);
+  stroke-width: 1.6;
+}
+
+.uc-svg text {
+  fill: #fff;
+  font-family: var(--font);
+}
+
+.uc-svg .actor-name {
+  font-size: 20px;
+  fill: var(--text-2);
+  text-anchor: middle;
+}
+
+.uc-svg .uc-id {
+  font-family: var(--mono);
+  font-size: 15px;
+  fill: var(--mint);
+  text-anchor: middle;
+  letter-spacing: 0.06em;
+}
+
+.uc-svg .uc-name {
+  font-size: 25px;
+  text-anchor: middle;
+}
+
+.uc-svg .sys {
+  font-family: var(--mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  fill: var(--mint);
+  text-anchor: middle;
+}
+
+.uc-desc {
+  position: absolute;
+  left: 1250px;
+  right: var(--pad);
+  top: 250px;
+}
+
+.uc-desc li {
+  height: 170px;
+  padding-top: 20px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.uc-desc h4 {
+  font-size: 26px;
+}
+
+.uc-desc p {
+  font-size: 18.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.uc-desc .keyrow-n {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+/* ================================================================ slide 11: sequence */
+
+.seq {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1004px;
+  overflow: visible;
+}
+
+.seq .ll-box {
+  fill: var(--surface-2);
+  stroke: var(--line-3);
+  stroke-width: 1.2;
+}
+
+.seq .ll-name {
+  font-family: var(--mono);
+  font-size: 17px;
+  fill: #fff;
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+}
+
+.seq .lifeline {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 6;
+}
+
+.seq .msg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 1.6;
+}
+
+.seq .msg.ret {
+  stroke-dasharray: 7 6;
+  stroke: rgba(255, 255, 255, 0.5);
+}
+
+.seq .arrowhead {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.seq .label {
+  font-family: var(--font);
+  font-size: 18px;
+  fill: rgba(255, 255, 255, 0.86);
+  text-anchor: middle;
+}
+
+.seq .label.code {
+  font-family: var(--mono);
+  font-size: 16.5px;
+}
+
+.seq .frame {
+  fill: rgba(255, 181, 71, 0.04);
+  stroke: rgba(255, 181, 71, 0.5);
+  stroke-width: 1.2;
+}
+
+.seq .frame-tag {
+  fill: rgba(255, 181, 71, 0.14);
+  stroke: rgba(255, 181, 71, 0.5);
+  stroke-width: 1.2;
+}
+
+.seq .frame-text {
+  font-family: var(--mono);
+  font-size: 14px;
+  fill: var(--amber);
+  letter-spacing: 0.04em;
+}
+
+.seq .badge circle {
+  fill: var(--mint);
+}
+
+.seq .badge text {
+  font-family: var(--mono);
+  font-size: 14px;
+  fill: #000;
+  text-anchor: middle;
+  font-weight: 600;
+}
+
+.seq-notes {
+  position: absolute;
+  left: 1380px;
+  right: 90px;
+  top: 270px;
+}
+
+.seq-notes li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  padding: 20px 0 24px;
+}
+
+.seq-notes .num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: #000;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.seq-notes h4 {
+  font-size: 24px;
+}
+
+.seq-notes p {
+  grid-column: 2;
+  margin-top: 6px;
+  font-size: 17.5px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+/* ================================================================ slide 12: class diagram */
+
+.uml {
+  position: absolute;
+  inset: 0;
+}
+
+.uml-lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1004px;
+  overflow: visible;
+}
+
+.uml-lines .assoc {
+  fill: none;
+  stroke: rgba(79, 224, 164, 0.7);
+  stroke-width: 1.6;
+}
+
+.uml-lines .dep {
+  fill: none;
+  stroke: rgba(79, 224, 164, 0.6);
+  stroke-width: 1.6;
+  stroke-dasharray: 7 6;
+}
+
+.uml-lines .arrow {
+  fill: none;
+  stroke: rgba(79, 224, 164, 0.8);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.uml-lines text {
+  font-family: var(--mono);
+  font-size: 14px;
+  fill: var(--text-3);
+}
+
+.uml-lines text.rel {
+  fill: rgba(255, 255, 255, 0.72);
+  font-family: var(--font);
+  font-size: 16px;
+}
+
+.klass {
+  position: absolute;
+  width: 330px;
+  border-radius: 14px;
+  border: 1px solid var(--line-3);
+  background: var(--surface-1);
+  overflow: hidden;
+  font-size: 16.5px;
+}
+
+.klass h4 {
+  padding: 12px 16px;
+  font-size: 22px;
+  font-weight: 500;
+  text-align: center;
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--line-2);
+  letter-spacing: -0.01em;
+}
+
+.klass h4 small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--mint);
+  letter-spacing: 0.04em;
+}
+
+.klass ul {
+  padding: 10px 16px;
+  font-family: var(--mono);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.klass ul + ul {
+  border-top: 1px solid var(--line);
+  color: #fff;
+}
+
+/* ================================================================ slide 13: architecture */
+
+.s-arch .intro {
+  position: absolute;
+  left: var(--pad);
+  top: 58px;
+  width: 820px;
+}
+
+.s-arch .intro h2 {
+  margin: 20px 0 0;
+  font-size: 72px;
+  letter-spacing: -0.035em;
+}
+
+.s-arch .legend {
+  position: absolute;
+  left: var(--pad);
+  top: 270px;
+  width: 720px;
+}
+
+.s-arch .legend li {
+  padding: 20px 0 24px;
+}
+
+.s-arch .legend h4 {
+  font-size: 29px;
+}
+
+.s-arch .legend p {
+  font-size: 19.5px;
+  margin-top: 8px;
+}
+
+.s-arch .stack {
+  left: 900px;
+  top: 110px;
+  width: 920px;
+}
+
+.layer-pane {
+  background: rgba(14, 16, 18, 0.86);
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.layer-pane.top {
+  background: rgba(14, 16, 18, 0.92);
+}
+
+.layer-pane h3 {
+  font-size: 54px;
+  letter-spacing: -0.03em;
+}
+
+.layer-pane .eyebrow {
+  font-size: 17px;
+}
+
+.layer-pane .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.layer-pane .chips .chip {
+  height: 40px;
+  font-size: 18px;
+  padding: 0 16px;
+  text-transform: none;
+  font-family: var(--font);
+  letter-spacing: 0;
+  color: #fff;
+  border-color: var(--line-3);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.offline {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 24px;
+  border-radius: var(--r);
+  border: 1px dashed rgba(255, 181, 71, 0.5);
+  background: var(--amber-dim);
+}
+
+.offline .title {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.offline ol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  font-size: 17.5px;
+  color: #ffd79a;
+}
+
+.offline ol li {
+  white-space: nowrap;
+}
+
+.offline ol li.sep {
+  color: rgba(255, 215, 154, 0.5);
+}
+
+.offline .ship {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* ================================================================ slide 14: test plan */
+
+.unit-card {
+  position: absolute;
+  left: var(--pad);
+  top: 282px;
+  width: 860px;
+  padding: 26px 30px;
+  display: grid;
+  gap: 14px;
+}
+
+.unit-card .sig {
+  font-family: var(--mono);
+  font-size: 30px;
+  letter-spacing: -0.01em;
+}
+
+.unit-card .sig .p {
+  color: var(--text-3);
+}
+
+.unit-card .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.unit-card .path {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--text-3);
+}
+
+.technique {
+  position: absolute;
+  left: var(--pad);
+  width: 860px;
+}
+
+.technique .t-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.technique h4 {
+  font-size: 27px;
+}
+
+.technique .t-head span {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text-3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bins {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.bin {
+  border-radius: var(--r);
+  border: 1px solid var(--line-2);
+  padding: 16px 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.bin.ok {
+  border-color: rgba(79, 224, 164, 0.4);
+  background: var(--mint-dim);
+}
+
+.bin.no {
+  border-color: rgba(255, 111, 91, 0.35);
+  background: var(--coral-dim);
+}
+
+.bin .what {
+  font-size: 21px;
+}
+
+.bin .out {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.bin.ok .out {
+  color: var(--mint);
+}
+
+.bin.no .out {
+  color: var(--coral);
+}
+
+.numline {
+  position: relative;
+  height: 108px;
+}
+
+.numline .axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--coral) 0 9%, var(--mint) 9% 62%, var(--coral) 62% 100%);
+  opacity: 0.8;
+}
+
+.numline .tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.numline .tick i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #000;
+  margin-top: 16px;
+}
+
+.numline .tick.ok i {
+  background: var(--mint);
+}
+
+.numline .tick.no i {
+  background: var(--coral);
+}
+
+.numline .tick b {
+  font-weight: 400;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.numline .limit {
+  position: absolute;
+  left: 62%;
+  top: 26px;
+  bottom: 36px;
+  width: 0;
+  border-left: 2px dashed rgba(255, 255, 255, 0.7);
+}
+
+.numline .caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  font-size: 17px;
+  color: var(--text-3);
+}
+
+.plan-side {
+  position: absolute;
+  left: 1080px;
+  right: var(--pad);
+  top: 282px;
+}
+
+.plan-side h4.section {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 14px;
+}
+
+.objectives li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  padding: 14px 0 16px;
+}
+
+.objectives .keyrow-n {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.objectives h5 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.objectives p {
+  grid-column: 2;
+  margin-top: 4px;
+  font-size: 16.5px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+.codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.suite {
+  position: absolute;
+  left: 1080px;
+  right: var(--pad);
+  bottom: 54px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.suite .metric {
+  padding: 18px 18px;
+  gap: 8px;
+  border-radius: var(--r);
+}
+
+.suite .metric .value {
+  font-size: 50px;
+}
+
+.suite .metric .sub {
+  font-size: 15px;
+}
+
+.suite .metric .label {
+  font-size: 12.5px;
+}
+
+/* ================================================================ slide 15: test cases (runner) */
+
+.runner-card {
+  position: absolute;
+  left: var(--pad);
+  top: 270px;
+  width: 1060px;
+  padding: 24px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.runner-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.runner-head .cmd {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+.runner-head .cmd b {
+  color: var(--mint);
+  font-weight: 400;
+}
+
+.runner-count {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--text-3);
+}
+
+.runner-count b {
+  color: #fff;
+  font-weight: 400;
+}
+
+.runner-track {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.runner-fill {
+  height: 100%;
+  width: calc(var(--done, 0) * 100%);
+  background: linear-gradient(90deg, var(--mint), #fff);
+  transition: width 0.4s var(--ease);
+}
+
+.tc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17.5px;
+}
+
+.tc-table th {
+  text-align: left;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 10px 14px 12px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.tc-table td {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.tc-table td.id {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.tc-table td.exp {
+  color: var(--text-2);
+}
+
+.tc-table td.exp code {
+  font-size: 15px;
+  color: var(--coral);
+}
+
+.tc-table td.st {
+  width: 112px;
+  text-align: right;
+  padding-right: 0;
+}
+
+.tc-table tr {
+  transition: background 0.3s;
+}
+
+.tc-table tr.running {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 28px;
+  min-width: 86px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+.status .spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-2);
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+
+tr.pass .status {
+  color: var(--mint);
+  border-color: rgba(79, 224, 164, 0.32);
+  background: var(--mint-dim);
+  animation: pop 0.35s var(--ease);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.analysis {
+  position: absolute;
+  left: 1250px;
+  right: var(--pad);
+  top: 270px;
+}
+
+.analysis li {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  padding: 18px 0 22px;
+}
+
+.analysis .keyrow-n {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.analysis h4 {
+  font-size: 24px;
+}
+
+.analysis p {
+  grid-column: 2;
+  margin-top: 6px;
+  font-size: 17.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ================================================================ slide 16: comparison */
+
+.matrix {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 268px;
+  display: grid;
+  grid-template-columns: 470px repeat(4, 1fr);
+}
+
+.matrix .cell {
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  min-height: 74px;
+  line-height: 1.35;
+}
+
+.matrix .feat {
+  padding-left: 0;
+  color: var(--text-2);
+}
+
+.matrix .colhead {
+  border-top: 0;
+  display: grid;
+  gap: 4px;
+  align-content: end;
+  padding-bottom: 18px;
+  min-height: 0;
+}
+
+.matrix .colhead h4 {
+  font-size: 26px;
+}
+
+.matrix .colhead span {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+.matrix .ours {
+  background: var(--green-panel);
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.matrix .colhead.ours {
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  padding-top: 22px;
+}
+
+.matrix .ours.last {
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+}
+
+.matrix .colhead.ours span {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.mk {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 15px;
+  font-family: var(--mono);
+}
+
+.mk.yes {
+  background: var(--mint-dim);
+  color: var(--mint);
+  border: 1px solid rgba(79, 224, 164, 0.4);
+}
+
+.mk.part {
+  background: var(--amber-dim);
+  color: var(--amber);
+  border: 1px solid rgba(255, 181, 71, 0.4);
+}
+
+.mk.no {
+  color: var(--text-4);
+  border: 1px solid var(--line-2);
+}
+
+.matrix .note {
+  font-size: 16.5px;
+  color: var(--text-2);
+}
+
+.matrix .ours .note {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ================================================================ slide 17: lessons */
+
+.lessons {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 290px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+}
+
+.lessons .col-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.lessons .col-head h3 {
+  font-size: 32px;
+}
+
+.lessons li {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  padding: 22px 0 26px;
+}
+
+.lessons .keyrow-n {
+  font-family: var(--mono);
+  font-size: 15px;
+}
+
+.lessons .struggle .keyrow-n {
+  color: var(--text-3);
+}
+
+.slide.is-active .lessons .struggle .keyrow-n {
+  animation-name: to-amber;
+}
+
+.slide.is-leaving .lessons .struggle .keyrow-n {
+  color: var(--amber);
+}
+
+@keyframes to-amber {
+  to {
+    color: var(--amber);
+  }
+}
+
+.lessons h4 {
+  font-size: 27px;
+}
+
+.lessons p {
+  grid-column: 2;
+  margin-top: 8px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ================================================================ slide 18: conclusion (paper) */
+
+.paper {
+  position: absolute;
+  inset: 22px;
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  color: #000;
+  overflow: hidden;
+}
+
+.paper .eyebrow {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.paper-inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 96px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.paper h2 {
+  margin-top: 26px;
+  font-size: 118px;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.paper h2 span {
+  color: rgba(0, 0, 0, 0.42);
+}
+
+.paper .recap {
+  position: absolute;
+  left: 98px;
+  right: 98px;
+  top: 560px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+.paper .recap li {
+  padding: 22px 28px 0 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.paper .recap li + li {
+  padding-left: 28px;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.paper .recap .n {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.paper .recap h4 {
+  font-size: 30px;
+}
+
+.paper .recap p {
+  font-size: 19px;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.66);
+}
+
+.paper .thanks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 768px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.paper .thanks .q {
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+
+.paper .thanks .btn {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #fff;
+  font-size: 19px;
+}
+
+.paper-foot {
+  position: absolute;
+  left: 98px;
+  right: 98px;
+  bottom: 34px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* ---------------------------------------------------------------- notes drawer (N) */
+
+.notes-drawer {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 100;
+  width: min(1100px, calc(100vw - 36px));
+  max-height: 42vh;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  overflow: auto;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: rgba(17, 17, 19, 0.96);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.notes-open .notes-drawer {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.notes-drawer .who {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 8px;
+}
+
+.say {
+  margin: 0 0 10px;
+}
+
+.do {
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--mint);
+  background: var(--mint-dim);
+  color: #a9f2d2;
+  font-family: var(--mono);
+  font-size: 0.86em;
+  border-radius: 0 6px 6px 0;
+}
+
+.help {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  z-index: 90;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.28);
+  letter-spacing: 0.04em;
+  transition: opacity 0.6s;
+}
+
+.help.hidden {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- static / export mode
+   ?static shows every build in its final state (used for the PDF export). */
+
+.static .slide,
+.static .slide * {
+  transition: none !important;
+}
+
+.static .slide.is-active .rise,
+.static .slide.is-active .fade,
+.static .slide.is-active .pop,
+.static .slide.is-active .grow-x,
+.static .slide.is-active .grow-y {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+.static .slide.is-active .draw {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+.static .slide.is-active .keyrow::before {
+  animation: none;
+  transform: scaleX(1);
+}
+
+.static .slide.is-active .keyrow .keyrow-n {
+  animation: none;
+  color: var(--mint);
+}
+
+.static .slide.is-active .lessons .struggle .keyrow-n {
+  color: var(--amber);
+}
+
+.static .slide.is-active .screens .shot img {
+  animation: none;
+}
+
+.static .slide.is-active .scanline {
+  animation: none;
+  opacity: 0.85;
+  top: 46%;
+}
+
+.static .help {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* SVG parts animate around their own box. */
+svg .pop,
+svg .rise,
+svg .fade {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---------------------------------------------------------------- speaker view (?presenter) */
+
+body.presenter {
+  overflow: auto;
+  background: var(--surface-1);
+}
+
+.pv {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.pv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  background: #000;
+}
+
+.pv-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pv-cap {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.pv-name {
+  font-size: 20px;
+}
+
+.pv-timers {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.pv-timers b {
+  font-weight: 400;
+  font-size: 22px;
+  color: #fff;
+  margin-left: 6px;
+}
+
+.pv-timers button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pv-body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+}
+
+.pv-main {
+  padding: 26px 32px 40px;
+}
+
+.pv-title {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.pv-title .mono {
+  font-size: 12px;
+  color: var(--text-3);
+  letter-spacing: 0.06em;
+}
+
+.pv-title h1 {
+  font-size: 34px;
+  letter-spacing: -0.02em;
+}
+
+.pv-rubric {
+  font-size: 12px;
+  color: var(--mint);
+}
+
+.pv-script {
+  font-size: 24px;
+  line-height: 1.55;
+  max-width: 900px;
+}
+
+.pv-script .say {
+  margin-bottom: 16px;
+}
+
+.pv-script .do {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+.pv-side {
+  border-left: 1px solid var(--line);
+  padding: 26px 22px;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.pv-next h3 {
+  margin-top: 8px;
+  font-size: 20px;
+}
+
+.pv-next p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.pv-next b {
+  color: var(--amber);
+  font-weight: 400;
+}
+
+.pv-run li {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--text-3);
+}
+
+.pv-run li.on {
+  color: #fff;
+}
+
+.pv-run li.on span:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.pv-run li.done {
+  color: var(--text-4);
+}
+
+.pv-keys {
+  font-size: 11px;
+  color: var(--text-4);
+}
+
+/* Comparison: one plain line on what is different. */
+.unique {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 104px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+/* ---------------------------------------------------------------- ambient background
+   Sits behind the slides and keeps moving across slide changes, so it never
+   restarts. Transform-only animations on long, eased cycles: calm on camera. */
+
+.ambient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--topbar);
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 1.4s var(--ease);
+}
+
+.ambient > div {
+  position: absolute;
+  transition: opacity 1.4s var(--ease);
+  will-change: transform;
+}
+
+/* A lit patch of the app's dot grid that wanders across the slide. */
+.ambient-field {
+  left: -240px;
+  top: -320px;
+  width: 2400px;
+  height: 1640px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.18) 55%, transparent);
+  opacity: 0.5;
+  animation: field-drift 62s ease-in-out infinite alternate;
+}
+
+.ambient-glow {
+  border-radius: 50%;
+}
+
+.ambient-glow.a {
+  left: 980px;
+  top: -360px;
+  width: 1150px;
+  height: 1150px;
+  background: radial-gradient(closest-side, rgba(79, 224, 164, 0.085), rgba(79, 224, 164, 0));
+  animation: glow-a 46s ease-in-out infinite alternate;
+}
+
+.ambient-glow.b {
+  left: -320px;
+  top: 420px;
+  width: 980px;
+  height: 980px;
+  background: radial-gradient(closest-side, rgba(34, 74, 55, 0.5), rgba(34, 74, 55, 0));
+  animation: glow-b 58s ease-in-out infinite alternate;
+}
+
+@keyframes field-drift {
+  from {
+    transform: translate(-300px, -90px);
+  }
+  to {
+    transform: translate(320px, 170px);
+  }
+}
+
+@keyframes glow-a {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-560px, 300px) scale(1.12);
+  }
+}
+
+@keyframes glow-b {
+  from {
+    transform: translate(0, 0) scale(1.05);
+  }
+  to {
+    transform: translate(620px, -260px) scale(0.95);
+  }
+}
+
+.stage[data-ambient='soft'] .ambient {
+  opacity: 0.6;
+}
+
+.stage[data-ambient='glow'] .ambient-field {
+  opacity: 0;
+}
+
+.stage[data-ambient='off'] .ambient {
+  opacity: 0;
+}
+
+.static .ambient > div {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient > div {
+    animation: none;
+  }
+}
