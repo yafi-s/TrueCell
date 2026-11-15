@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrueCell · Team 02 · SE 3354 Final Presentation</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="deck.css?v=3" />
+  </head>
+  <body class="deck-loading">
+    <!-- The app's logo mark: an irregular cell with a large nucleus (frontend/src/components/bits.tsx). -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <mask id="nucleolus">
+          <rect width="24" height="24" fill="#fff" />
+          <circle cx="13.7" cy="10.5" r="1.25" fill="#000" />
+        </mask>
+        <symbol id="logo-mark" viewBox="0 0 24 24">
+          <path
+            d="M22.02 12.00C22.11 12.51 21.99 13.07 21.84 13.56C21.68 14.05 21.36 14.52 21.09 14.95C20.81 15.39 20.51 15.80 20.19 16.17C19.86 16.54 19.51 16.90 19.12 17.17C18.72 17.45 18.25 17.640 17.82 17.82C17.39 18.00 16.93 18.07 16.56 18.28C16.19 18.49 15.91 18.71 15.60 19.07C15.30 19.43 15.08 19.98 14.74 20.42C14.39 20.86 13.99 21.44 13.54 21.71C13.08 21.97 12.50 22.10 12.00 22.03C11.50 21.97 10.98 21.60 10.53 21.31C10.07 21.03 9.70 20.59 9.30 20.32C8.89 20.06 8.51 19.88 8.07 19.70C7.64 19.53 7.15 19.47 6.71 19.28C6.27 19.09 5.81 18.86 5.44 18.56C5.07 18.25 4.78 17.84 4.50 17.45C4.23 17.05 4.01 16.61 3.79 16.18C3.57 15.75 3.32 15.32 3.18 14.87C3.04 14.41 2.93 13.91 2.97 13.43C3.02 12.95 3.24 12.44 3.46 12.00C3.67 11.56 4.07 11.17 4.27 10.78C4.47 10.38 4.62 10.05 4.64 9.61C4.65 9.16 4.43 8.65 4.34 8.10C4.25 7.54 4.04 6.83 4.10 6.26C4.16 5.69 4.36 5.09 4.69 4.69C5.03 4.30 5.60 4.06 6.11 3.89C6.62 3.72 7.23 3.72 7.75 3.66C8.27 3.59 8.76 3.56 9.24 3.51C9.72 3.46 10.17 3.38 10.63 3.37C11.09 3.36 11.55 3.40 12.00 3.47C12.45 3.53 12.87 3.68 13.31 3.75C13.75 3.82 14.17 3.85 14.64 3.87C15.11 3.89 15.65 3.79 16.15 3.86C16.65 3.92 17.22 4.00 17.62 4.26C18.03 4.52 18.36 4.97 18.57 5.43C18.78 5.89 18.78 6.51 18.89 6.99C19.00 7.48 19.00 7.93 19.20 8.33C19.40 8.73 19.74 9.00 20.09 9.37C20.45 9.74 20.99 10.09 21.31 10.53C21.63 10.96 21.93 11.49 22.02 12.00Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M18.11 11.60C18.15 12.05 17.93 12.58 17.71 13.00C17.48 13.41 17.08 13.74 16.77 14.07C16.47 14.40 16.19 14.69 15.87 14.97C15.56 15.25 15.26 15.57 14.90 15.75C14.53 15.93 14.09 16.03 13.70 16.06C13.30 16.10 12.90 15.98 12.50 15.97C12.10 15.96 11.76 15.98 11.32 16.01C10.88 16.04 10.35 16.21 9.87 16.16C9.39 16.10 8.77 15.99 8.41 15.69C8.06 15.38 7.82 14.82 7.75 14.34C7.68 13.86 7.90 13.27 7.99 12.81C8.08 12.35 8.27 11.99 8.31 11.60C8.35 11.21 8.25 10.86 8.24 10.46C8.24 10.05 8.17 9.57 8.29 9.17C8.40 8.76 8.66 8.36 8.94 8.04C9.23 7.73 9.63 7.50 10.00 7.26C10.36 7.02 10.74 6.78 11.16 6.60C11.58 6.41 12.05 6.18 12.50 6.17C12.95 6.16 13.48 6.29 13.86 6.54C14.23 6.79 14.52 7.30 14.77 7.67C15.02 8.04 15.10 8.46 15.34 8.76C15.59 9.05 15.88 9.19 16.24 9.44C16.59 9.70 17.14 9.91 17.46 10.27C17.77 10.63 18.07 11.15 18.11 11.60Z"
+            fill="currentColor"
+            mask="url(#nucleolus)"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="stage deck" id="stage">
+      <!-- ============================================================ chrome -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="logo"><svg width="28" height="28"><use href="#logo-mark" /></svg><span class="logo-word">truecell</span></span>
+          <nav class="topbar-nav" id="nav">
+            <span data-section="overview">Overview</span>
+            <span data-section="demo">Live demo</span>
+            <span data-section="plan">Process &amp; plan</span>
+            <span data-section="requirements">Requirements</span>
+            <span data-section="design">Design</span>
+            <span data-section="testing">Testing</span>
+            <span data-section="wrap">Wrap-up</span>
+          </nav>
+        </div>
+        <div class="topbar-right">
+          <span class="flag">TEAM 02 · SE 3354</span>
+          <span class="counter" id="counter"><b>01</b> / 18</span>
+          <div class="persona" id="persona">
+            <div class="persona-inner">
+              <span class="avatar" id="persona-avatar">LY</span>
+              <span class="persona-meta">
+                <span class="persona-caption">Presenting</span>
+                <span class="persona-name" id="persona-name">Leader Yang</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="progress" id="progress"><i></i></div>
+      <!-- Ambient background: a slowly drifting patch of the app's dot grid and two faint glows. -->
+      <div class="ambient" aria-hidden="true">
+        <div class="ambient-glow a"></div>
+        <div class="ambient-glow b"></div>
+        <div class="ambient-field"></div>
+      </div>
+
+      <main class="slides" id="slides">
+        <!-- ======================================================== 01 title -->
+        <section class="slide s-title" data-id="title" data-ambient="glow" data-section="overview" data-speaker="yang">
+          <div class="hero dots">
+            <div class="hero-inner">
+              <div class="hero-mark"><svg><use href="#logo-mark" /></svg></div>
+              <div class="eyebrow plain rise" style="--d: 250">TrueCell · Team 02 · CS/SE 3354 Software Engineering · Fall 2026</div>
+              <h1 class="rise" style="--d: 420">Cancer screening<br />with clinician review.</h1>
+              <p class="hero-sub rise" style="--d: 640">
+                An AI-assisted screening workspace for blood smears and tissue sections. It outlines what it examined,
+                scores its confidence, and leaves the final call to a clinician.
+              </p>
+            </div>
+          </div>
+          <ol class="team" data-stagger="90" data-base="900" id="team"></ol>
+        </section>
+
+        <!-- ======================================================== 02 objective -->
+        <section class="slide s-objective" data-id="objective" data-section="overview" data-speaker="yang">
+          <div class="head">
+            <div class="eyebrow rise">Project objective</div>
+            <h2 class="rise" style="--d: 120">Why we built TrueCell</h2>
+          </div>
+          <div class="problems">
+            <div class="problem keyrow rise" style="--d: 300">
+              <span class="keyrow-n">01 · Volume</span>
+              <h3>High review volume</h3>
+              <p>Pathologists review hundreds of images a day, and fatigue can lead to missed findings.</p>
+            </div>
+            <div class="problem keyrow rise" style="--d: 450">
+              <span class="keyrow-n">02 · Privacy</span>
+              <h3>Patient privacy</h3>
+              <p>Most AI tools run in the cloud, so patient images have to leave the hospital.</p>
+            </div>
+          </div>
+          <div class="objective-stat">
+            <div class="stat-tile rise" style="--d: 500" id="objective-tile">
+              <img src="assets/img/smear.jpg" alt="Held-out peripheral blood smear" />
+            </div>
+            <div class="stat-card rise" style="--d: 380">
+              <p class="words" data-words="900">
+                Our goal: a screening tool that runs locally, highlights suspicious cells, gives a confidence score for each
+                result, and leaves the final decision to a clinician.
+              </p>
+              <ol class="pillars">
+                <li class="keyrow rise" style="--d: 1900">
+                  <span class="keyrow-n">01 · CLASSIFY</span>
+                  <h4>Classification</h4>
+                  <p>Two models, one for blood smears and one for lung/colon tissue.</p>
+                </li>
+                <li class="keyrow rise" style="--d: 2050">
+                  <span class="keyrow-n">02 · EXPLAIN</span>
+                  <h4>Highlighted regions</h4>
+                  <p>Outlined cells, attention maps and region scores. Results under 90% are flagged.</p>
+                </li>
+                <li class="keyrow rise" style="--d: 2200">
+                  <span class="keyrow-n">03 · REVIEW</span>
+                  <h4>Clinician review</h4>
+                  <p>A clinician signs off on every case. Every action is logged.</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== 03 prototype -->
+        <section class="slide s-prototype" data-id="prototype" data-ambient="soft" data-section="demo" data-speaker="safwan">
+          <div class="intro">
+            <div class="eyebrow rise">Application prototype · Live demo</div>
+            <h2 class="rise" style="--d: 120">Live demo</h2>
+            <p class="lead rise" style="--d: 240">
+              Each result is shown in four layers, from the original image to the clinician's notes. Built with React,
+              TypeScript, FastAPI and PyTorch.
+            </p>
+          </div>
+          <ol class="legend" id="proto-legend">
+            <li style="--delay: 0; --dur: 0.25">
+              <span class="n">04</span>
+              <h4>Review</h4>
+              <p>Clinician annotations and notes, saved with the reviewer's ID.</p>
+            </li>
+            <li style="--delay: 0.25; --dur: 0.25">
+              <span class="n">03</span>
+              <h4>Attention</h4>
+              <p>Grad-CAM map of the image areas that most influenced the classification.</p>
+            </li>
+            <li style="--delay: 0.5; --dur: 0.25">
+              <span class="n">02</span>
+              <h4>Cells</h4>
+              <p>Cells located by colour segmentation, each with the model's region score.</p>
+            </li>
+            <li style="--delay: 0.75; --dur: 0.25">
+              <span class="n">01</span>
+              <h4>Smear</h4>
+              <p>The original peripheral blood smear image, unaltered.</p>
+            </li>
+          </ol>
+          <div class="stack" id="proto-stack" data-peel="+1" style="--ar: 4 / 3; --gap: 132px">
+            <div class="stack-rig">
+              <div class="pane pane-smear" style="--i: 0; --delay: 0.75; --dur: 0.25">
+                <img class="smear-img" src="assets/img/smear.jpg" alt="" />
+                <span class="pane-label">01 Smear</span>
+              </div>
+              <div class="pane pane-glass" style="--i: 1; --delay: 0.5; --dur: 0.25">
+                <div class="pane-dots"></div>
+                <svg class="cells-svg" id="cells-svg" viewBox="0 0 1024 768" preserveAspectRatio="none"></svg>
+                <div id="cells-tags"></div>
+                <span class="pane-label">02 Cells</span>
+              </div>
+              <div class="pane pane-attention" style="--i: 2; --delay: 0.25; --dur: 0.25">
+                <img class="heat" src="assets/img/attention.png" alt="" />
+                <span class="pane-label">03 Attention</span>
+              </div>
+              <div class="pane pane-glass" style="--i: 3; --delay: 0; --dur: 0.25" id="review-pane">
+                <span class="pane-label">04 Review</span>
+              </div>
+            </div>
+          </div>
+          <div class="live-cue rise" style="--d: 3600"><i class="live-dot"></i>Switching to the live app<span>↗</span></div>
+        </section>
+
+        <!-- ======================================================== 04 demo recap -->
+        <section class="slide s-recap" data-id="recap" data-ambient="soft" data-section="demo" data-speaker="safwan">
+          <div class="head">
+            <div class="eyebrow rise">Application prototype · Demo recap</div>
+            <h2 class="rise" style="--d: 120">From upload to signed report</h2>
+          </div>
+          <ol class="screens" data-stagger="160" data-base="300">
+            <li class="rise">
+              <div class="shot" style="--pos: 50% 30%"><img src="assets/img/app-running.jpg" alt="Analysis streaming in" /></div>
+              <span class="step-n">01</span>
+              <h3>Upload</h3>
+              <p>A technician attaches a PNG or JPEG (up to 20 MB) and the analysis streams in.</p>
+              <div class="fr-row"><span class="chip">FR-1</span><span class="chip">FR-2</span><span class="chip">FR-4</span></div>
+            </li>
+            <li class="rise">
+              <div class="shot" style="--pos: 62% 20%"><img src="assets/img/app-workspace.jpg" alt="Case workspace with model output" /></div>
+              <span class="step-n">02</span>
+              <h3>Analysis</h3>
+              <p>Classification, confidence score, outlined cells and region scores. Results under 90% are flagged.</p>
+              <div class="fr-row"><span class="chip">FR-3</span><span class="chip">FR-5</span><span class="chip">FR-6</span><span class="chip">FR-9</span></div>
+            </li>
+            <li class="rise">
+              <div class="shot" style="--pos: 60% 40%"><img src="assets/img/app-annotating.jpg" alt="Annotating a cell" /></div>
+              <span class="step-n">03</span>
+              <h3>Review</h3>
+              <p>Annotate, concur or override, then sign. Sign-off records the reviewer's ID.</p>
+              <div class="fr-row"><span class="chip">FR-7</span><span class="chip">FR-8</span></div>
+            </li>
+            <li class="rise">
+              <div class="shot" style="--pos: 30% 20%"><img src="assets/img/app-patient-case.jpg" alt="Patient result view" /></div>
+              <span class="step-n">04</span>
+              <h3>Report</h3>
+              <p>Signed result released to the patient, with an exportable case report and audit trail.</p>
+              <div class="fr-row"><span class="chip">FR-10</span><span class="chip">Audit log</span></div>
+            </li>
+          </ol>
+          <div class="footnote rise" style="--d: 1100">
+            <span>Demo trade-offs: persona switcher instead of login · in-memory store · inference precomputed on 25 held-out images</span>
+            <span>EfficientNet-B0 · 2 models</span>
+          </div>
+        </section>
+
+        <!-- ======================================================== 05 process -->
+        <section class="slide s-process" data-id="process" data-section="plan" data-speaker="niya">
+          <div class="head">
+            <div class="eyebrow rise">Software process framework</div>
+            <h2 class="rise" style="--d: 120">Agile development</h2>
+          </div>
+          <ol class="agile-why" data-stagger="180" data-base="350">
+            <li class="keyrow rise">
+              <span class="keyrow-n">01</span>
+              <h4>Small team</h4>
+              <p>With seven people, we could talk things through instead of writing long hand-off documents.</p>
+            </li>
+            <li class="keyrow rise">
+              <span class="keyrow-n">02</span>
+              <h4>Changing requirements</h4>
+              <p>Deliverable 1 feedback and what we learned from the data both changed the scope.</p>
+            </li>
+            <li class="keyrow rise">
+              <span class="keyrow-n">03</span>
+              <h4>Frequent working builds</h4>
+              <p>Each iteration ends with something we can demo and review.</p>
+            </li>
+          </ol>
+          <div class="considered" data-stagger="140" data-base="1100">
+            <div class="card rise">
+              <h4>Waterfall <span class="chip">Considered</span></h4>
+              <p>Fixes requirements up front, which didn't suit our changing scope.</p>
+            </div>
+            <div class="card rise">
+              <h4>Spiral <span class="chip">Considered</span></h4>
+              <p>Adds formal risk analysis every cycle, which is a lot of overhead for a small team.</p>
+            </div>
+          </div>
+          <div class="loop fade" style="--d: 300">
+            <svg viewBox="0 0 760 760">
+              <defs>
+                <linearGradient id="comet" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#4fe0a4" stop-opacity="0" />
+                  <stop offset="1" stop-color="#4fe0a4" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-dash" cx="380" cy="380" r="330" />
+              <circle class="ring draw" pathLength="1" cx="380" cy="380" r="290" style="--d: 400" />
+              <g class="orbit">
+                <path class="comet" d="M 380 90 A 290 290 0 0 1 585 175" />
+                <circle cx="585" cy="175" r="7" fill="#4fe0a4" />
+              </g>
+            </svg>
+            <div class="loop-node pop" style="left: 380px; top: 90px; --d: 700">
+              <span class="bubble">01</span>
+              <h4>Plan</h4>
+            </div>
+            <div class="loop-node pop" style="left: 670px; top: 380px; --d: 850">
+              <span class="bubble">02</span>
+              <h4>Build</h4>
+            </div>
+            <div class="loop-node pop" style="left: 380px; top: 670px; --d: 1000">
+              <span class="bubble">03</span>
+              <h4>Test</h4>
+            </div>
+            <div class="loop-node pop" style="left: 90px; top: 380px; --d: 1150">
+              <span class="bubble">04</span>
+              <h4>Review</h4>
+            </div>
+            <div class="loop-center rise" style="--d: 1300">
+              <span class="eyebrow plain">Repeated each phase</span>
+              <h3>One iteration</h3>
+              <p>Each phase ends with a working build and a team review.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== 06 estimation -->
+        <section class="slide s-estimate" data-id="estimate" data-ambient="soft" data-section="plan" data-speaker="niya">
+          <div class="head">
+            <div class="eyebrow rise">Project plan · Estimation</div>
+            <h2 class="rise" style="--d: 120">Effort, cost and duration</h2>
+          </div>
+          <table class="fp-table rise" style="--d: 260">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th class="num">Count</th>
+                <th class="num">Weight</th>
+                <th class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>User inputs <span class="abbr">EI</span></td><td class="num" data-count="5"></td><td class="num">×3</td><td class="num" data-count="15"></td></tr>
+              <tr><td>User outputs <span class="abbr">EO</span></td><td class="num" data-count="4"></td><td class="num">×4</td><td class="num" data-count="16"></td></tr>
+              <tr><td>User queries <span class="abbr">EQ</span></td><td class="num" data-count="3"></td><td class="num">×3</td><td class="num" data-count="9"></td></tr>
+              <tr><td>Internal logical files <span class="abbr">ILF</span></td><td class="num" data-count="7"></td><td class="num">×7</td><td class="num" data-count="49"></td></tr>
+              <tr><td>External interfaces <span class="abbr">EIF</span></td><td class="num" data-count="0"></td><td class="num">×5</td><td class="num" data-count="0"></td></tr>
+              <tr class="total"><td>Unadjusted function points</td><td></td><td></td><td class="num" data-count="89"></td></tr>
+            </tbody>
+          </table>
+          <p class="fp-formula rise" style="--d: 900">
+            UFP = 15 + 16 + 9 + 49 + 0 = <b>89</b><br />
+            Effort = 89 FP × 3 h = <b>267 h</b> · Cost = 267 h × $25 = <b>$6,675</b><br />
+            Sized for a professional team building the product, not our class team.
+          </p>
+          <div class="metrics" data-stagger="140" data-base="450">
+            <div class="metric rise">
+              <span class="label">Effort</span>
+              <span class="value"><span data-count="267"></span><small>hours</small></span>
+              <span class="sub">89 FP × 3 development hours per FP</span>
+            </div>
+            <div class="metric rise">
+              <span class="label">Development cost</span>
+              <span class="value"><span data-count="6675" data-prefix="$"></span></span>
+              <span class="sub">267 hours × $25 per hour</span>
+            </div>
+            <div class="metric rise">
+              <span class="label">Duration</span>
+              <span class="value"><span data-count="10"></span><small>weeks</small></span>
+              <span class="sub">Sep 5 – Nov 15, 2026 · 2 h/day, weekends counted</span>
+            </div>
+            <div class="metric green rise">
+              <span class="label">Total budget</span>
+              <span class="value"><span data-count="9025" data-prefix="$"></span></span>
+              <span class="sub">Hardware $600 · software $400 · personnel $8,025 (incl. testing &amp; training)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== 07 timeline -->
+        <section class="slide s-timeline" data-id="timeline" data-ambient="glow" data-section="plan" data-speaker="niya">
+          <div class="head">
+            <div class="eyebrow rise">Project plan · Timeline of the designed product</div>
+            <h2 class="rise" style="--d: 120">Project timeline</h2>
+          </div>
+          <div class="gantt">
+            <div class="gantt-head rise" style="--d: 200">
+              <span class="phase-h">Phase</span>
+              <div class="gantt-weeks" id="gantt-weeks"></div>
+            </div>
+            <div class="gantt-row rise" style="--d: 320">
+              <div class="gantt-label"><span class="n">PHASE 1 · WK 1–2</span><h4>Requirements &amp; architecture</h4><p>SRS, use cases, layered design</p></div>
+              <div class="gantt-track"><div class="gantt-bar grow-x" style="--from: 1; --to: 2; --d: 500">SPEC</div><i class="milestone pop" style="--to: 2; --d: 1300"></i></div>
+            </div>
+            <div class="gantt-row rise" style="--d: 440">
+              <div class="gantt-label"><span class="n">PHASE 2 · WK 3–5</span><h4>Backend &amp; RBAC</h4><p>FastAPI, roles, uploads, audit log</p></div>
+              <div class="gantt-track"><div class="gantt-bar grow-x" style="--from: 3; --to: 5; --d: 800">API · AUTH · AUDIT</div><i class="milestone pop" style="--to: 5; --d: 1600"></i></div>
+            </div>
+            <div class="gantt-row rise" style="--d: 560">
+              <div class="gantt-label"><span class="n">PHASE 3 · WK 6–8</span><h4>AI model &amp; dashboard</h4><p>Model bundle, regions, clinician UI</p></div>
+              <div class="gantt-track"><div class="gantt-bar grow-x" style="--from: 6; --to: 8; --d: 1100">MODEL · WORKSPACE</div><i class="milestone pop" style="--to: 8; --d: 1900"></i></div>
+            </div>
+            <div class="gantt-row rise" style="--d: 680">
+              <div class="gantt-label"><span class="n">PHASE 4 · WK 9–10</span><h4>Testing &amp; hardening</h4><p>End-to-end tests, fixes, release</p></div>
+              <div class="gantt-track"><div class="gantt-bar grow-x" style="--from: 9; --to: 10; --d: 1400">E2E · RELEASE</div><i class="milestone pop" style="--to: 10; --d: 2200"></i></div>
+            </div>
+          </div>
+          <div class="gantt-foot" data-stagger="110" data-base="1500">
+            <div class="keyrow rise"><span class="label">Start</span><span class="v">Sep 5, 2026</span></div>
+            <div class="keyrow rise"><span class="label">End</span><span class="v">Nov 15, 2026</span></div>
+            <div class="keyrow rise"><span class="label">Pace</span><span class="v">2 hours/day, incl. weekends</span></div>
+            <div class="keyrow rise"><span class="label">◆ Milestone</span><span class="v">Phase review &amp; demo</span></div>
+          </div>
+        </section>
+
+        <!-- ======================================================== 08 functional requirements -->
+        <section class="slide s-fr" data-id="fr" data-section="requirements" data-speaker="alisha">
+          <div class="head">
+            <div class="eyebrow rise">Software requirements · Functional</div>
+            <h2 class="rise" style="--d: 120">Functional requirements</h2>
+          </div>
+          <div class="fr-cols" data-stagger="180" data-base="300">
+            <div class="fr-col keyrow rise">
+              <span class="keyrow-n">01</span>
+              <h3>Access</h3>
+              <ul class="fr-list">
+                <li><span class="chip">FR-1</span><p><b>Role-limited session</b> only with valid credentials.</p></li>
+                <li><span class="chip">FR-2</span><p>List <b>only the cases</b> the user's role allows.</p></li>
+              </ul>
+            </div>
+            <div class="fr-col keyrow rise">
+              <span class="keyrow-n">02</span>
+              <h3>Analyze</h3>
+              <ul class="fr-list">
+                <li><span class="chip">FR-4</span><p>Accept <b>PNG or JPEG</b> images up to 20 MB.</p></li>
+                <li><span class="chip">FR-5</span><p><b>Highlight</b> predicted cancerous regions.</p></li>
+                <li><span class="chip">FR-6</span><p>Show a <b>confidence score</b> for each region.</p></li>
+              </ul>
+            </div>
+            <div class="fr-col keyrow rise">
+              <span class="keyrow-n">03</span>
+              <h3>Confidence</h3>
+              <ul class="fr-list">
+                <li><span class="chip mint">FR-3</span><p>Indicate when a result <b>meets</b> the confidence threshold.</p></li>
+                <li><span class="chip amber">FR-9</span><p><b>Flag</b> results that fall below it.</p></li>
+              </ul>
+            </div>
+            <div class="fr-col keyrow rise">
+              <span class="keyrow-n">04</span>
+              <h3>Review &amp; report</h3>
+              <ul class="fr-list">
+                <li><span class="chip">FR-7</span><p>Add, change or remove <b>draft annotations</b>.</p></li>
+                <li><span class="chip">FR-8</span><p>Every finalized review records the <b>reviewer's ID</b>.</p></li>
+                <li><span class="chip">FR-10</span><p><b>Export</b> a finalized case summary report.</p></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footnote rise" style="--d: 1100">
+            <span>Each FR is traced to a use case, a design element and a test in the Requirements Traceability Matrix</span>
+            <span>10 functional requirements</span>
+          </div>
+        </section>
+
+        <!-- ======================================================== 09 non-functional requirements -->
+        <section class="slide s-nfr" data-id="nfr" data-ambient="soft" data-section="requirements" data-speaker="alisha">
+          <div class="head">
+            <div class="eyebrow rise">Software requirements · Non-functional</div>
+            <h2 class="rise" style="--d: 120">Non-functional requirements</h2>
+          </div>
+          <div class="nfr-grid" data-stagger="110" data-base="280">
+            <div class="nfr rise">
+              <div class="top"><span class="chip sky">Performance</span><span class="type">Product</span></div>
+              <span class="big">&lt; 20<small> s</small></span>
+              <h4>Results per image</h4>
+              <p>Classification and confidence scores stream back in under 20 seconds.</p>
+            </div>
+            <div class="nfr rise">
+              <div class="top"><span class="chip mint">Reliability</span><span class="type">Product</span></div>
+              <span class="big">90<small>%</small></span>
+              <h4>Confidence target</h4>
+              <p>Each result meets the 90% target or is clearly marked when it doesn't.</p>
+            </div>
+            <div class="nfr rise">
+              <div class="top"><span class="chip coral">Security</span><span class="type">Product</span></div>
+              <span class="big">RBAC</span>
+              <h4>Secure access</h4>
+              <p>Role checks on every route, encrypted passwords, secrets kept out of the code.</p>
+            </div>
+            <div class="nfr rise">
+              <div class="top"><span class="chip">Usability</span><span class="type">Product</span></div>
+              <span class="big">30<small> min</small></span>
+              <h4>Training time</h4>
+              <p>A medical professional can upload and review after 30 minutes of training.</p>
+            </div>
+            <div class="nfr rise">
+              <div class="top"><span class="chip amber">Privacy</span><span class="type">External</span></div>
+              <span class="big">0<small> real patients</small></span>
+              <h4>No real patient data</h4>
+              <p>Models trained on public Kaggle datasets; every patient in the demo is synthetic.</p>
+            </div>
+            <div class="nfr rise">
+              <div class="top"><span class="chip sky">Regulatory</span><span class="type">External</span></div>
+              <span class="big">Part 11</span>
+              <h4>Regulatory alignment</h4>
+              <p>Designed to align with FDA 21 CFR Part 11 and ISO 13485 traceability.</p>
+            </div>
+          </div>
+          <div class="footnote rise" style="--d: 1100">
+            <span>6 of 15 non-functional requirements shown · product, organizational and external (Sommerville, Fig. 4.3)</span>
+            <span>Runs locally · no external APIs</span>
+          </div>
+        </section>
+
+        <!-- ======================================================== 10 use cases -->
+        <section class="slide s-uc" data-id="usecases" data-ambient="soft" data-section="requirements" data-speaker="alisha">
+          <div class="head">
+            <div class="eyebrow rise">Software requirements · Use case model</div>
+            <h2 class="rise" style="--d: 120">Use case model</h2>
+          </div>
+          <svg class="uc-svg" viewBox="0 0 1920 1004">
+            <rect class="boundary fade" x="480" y="250" width="660" height="680" rx="22" style="--d: 250" />
+            <text class="sys fade" x="810" y="290" style="--d: 300">TRUECELL</text>
+            <g id="uc-rows"></g>
+          </svg>
+          <ol class="uc-desc" data-stagger="160" data-base="700">
+            <li class="keyrow rise">
+              <span class="keyrow-n">UC01 · Authorized user</span>
+              <h4>Access account</h4>
+              <p>Signs in with a username and password; the system checks the account and starts a role-limited session or shows an error.</p>
+            </li>
+            <li class="keyrow rise">
+              <span class="keyrow-n">UC02 · Medical user</span>
+              <h4>Analyze case</h4>
+              <p>Uploads an image; the model analyzes it and the dashboard highlights the predicted area with a confidence score.</p>
+            </li>
+            <li class="keyrow rise">
+              <span class="keyrow-n">UC03 · Reviewer</span>
+              <h4>Review findings</h4>
+              <p>Opens an assigned case to annotate, accept or override; missing information raises an error.</p>
+            </li>
+            <li class="keyrow rise">
+              <span class="keyrow-n">UC04 · Administrator</span>
+              <h4>Manage access &amp; audit</h4>
+              <p>Changes another user's role or reviews the activity log.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- ======================================================== 11 sequence -->
+        <section class="slide s-seq" data-id="sequence" data-ambient="glow" data-section="design" data-speaker="bhaumik">
+          <div class="head">
+            <div class="eyebrow rise">System modeling · UC03 Review findings</div>
+            <h2 class="rise" style="--d: 120">Sequence diagram</h2>
+          </div>
+          <svg class="seq" id="seq" viewBox="0 0 1920 1004"></svg>
+          <ol class="seq-notes" id="seq-notes">
+            <li class="keyrow rise"><span class="num">1</span><h4>Assignment check</h4><p>The store checks the reviewer is assigned before any findings come back.</p></li>
+            <li class="keyrow rise"><span class="num">2</span><h4>Image digest check</h4><p>A re-uploaded original is released only if its SHA-256 digest matches.</p></li>
+            <li class="keyrow rise"><span class="num">3</span><h4>Atomic save</h4><p>Decision, status and audit entry commit together, with a version check.</p></li>
+            <li class="keyrow rise"><span class="num">4</span><h4>Version check</h4><p>If the case changed in the meantime, the save is rejected instead of overwriting it.</p></li>
+          </ol>
+        </section>
+
+        <!-- ======================================================== 12 class diagram -->
+        <section class="slide s-class" data-id="classes" data-ambient="glow" data-section="design" data-speaker="bhaumik">
+          <div class="head">
+            <div class="eyebrow rise">System modeling</div>
+            <h2 class="rise" style="--d: 120">Class diagram</h2>
+          </div>
+          <div class="uml" id="uml">
+            <svg class="uml-lines" id="uml-lines" viewBox="0 0 1920 1004"></svg>
+          </div>
+        </section>
+
+        <!-- ======================================================== 13 architecture -->
+        <section class="slide s-arch" data-id="architecture" data-section="design" data-speaker="bhaumik">
+          <div class="intro">
+            <div class="eyebrow rise">Architectural design</div>
+            <h2 class="rise" style="--d: 120">Layered architecture</h2>
+          </div>
+          <ol class="legend" id="arch-legend">
+            <li style="--delay: 0; --dur: 0.25">
+              <span class="n">04</span>
+              <h4>Presentation</h4>
+              <p>React + TypeScript dashboard, patient portal and printable report.</p>
+            </li>
+            <li style="--delay: 0.25; --dur: 0.25">
+              <span class="n">03</span>
+              <h4>Application</h4>
+              <p>FastAPI services: Auth, Case, Review and Admin. Role checks on every route.</p>
+            </li>
+            <li style="--delay: 0.5; --dur: 0.25">
+              <span class="n">02</span>
+              <h4>Domain</h4>
+              <p>User, Case, ImageMetadata, AnalysisResult, Review, AuditEvent and their rules.</p>
+            </li>
+            <li style="--delay: 0.75; --dur: 0.25">
+              <span class="n">01</span>
+              <h4>Infrastructure</h4>
+              <p>StorePort implementation, session store and the InferenceAdapter.</p>
+            </li>
+          </ol>
+          <div class="stack" id="arch-stack" data-peel="+1" style="--ar: 16 / 10; --gap: 120px">
+            <div class="stack-rig">
+              <div class="pane layer-pane" style="--i: 0; --delay: 0.75; --dur: 0.25">
+                <span class="eyebrow">Layer 01</span>
+                <h3>Infrastructure</h3>
+                <div class="chips"><span class="chip">StorePort (SQL / in-memory)</span><span class="chip">Sessions</span><span class="chip">InferenceAdapter</span></div>
+              </div>
+              <div class="pane layer-pane" style="--i: 1; --delay: 0.5; --dur: 0.25">
+                <span class="eyebrow">Layer 02</span>
+                <h3>Domain</h3>
+                <div class="chips"><span class="chip">User</span><span class="chip">Case</span><span class="chip">ImageMetadata</span><span class="chip">AnalysisResult</span><span class="chip">Review</span><span class="chip">AuditEvent</span></div>
+              </div>
+              <div class="pane layer-pane" style="--i: 2; --delay: 0.25; --dur: 0.25">
+                <span class="eyebrow">Layer 03</span>
+                <h3>Application</h3>
+                <div class="chips"><span class="chip">AuthService</span><span class="chip">CaseService</span><span class="chip">ReviewService</span><span class="chip">AdminService</span></div>
+              </div>
+              <div class="pane layer-pane top" style="--i: 3; --delay: 0; --dur: 0.25">
+                <span class="eyebrow">Layer 04</span>
+                <h3>Presentation</h3>
+                <div class="chips"><span class="chip">Clinician workspace</span><span class="chip">Patient portal</span><span class="chip">Case report</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="offline rise" style="--d: 3300">
+            <span class="title">Offline model workflow</span>
+            <ol>
+              <li>Public Kaggle data</li><li class="sep">→</li><li>dedupe &amp; grouped split</li><li class="sep">→</li><li>train EfficientNet-B0</li
+              ><li class="sep">→</li><li>evaluate &amp; calibrate</li><li class="sep">→</li><li>versioned model bundle</li>
+            </ol>
+            <span class="ship">⇢ InferenceAdapter</span>
+          </div>
+        </section>
+
+        <!-- ======================================================== 14 test plan -->
+        <section class="slide s-testplan" data-id="testplan" data-ambient="soft" data-section="testing" data-speaker="jana">
+          <div class="head">
+            <div class="eyebrow rise">Software testing · IEEE 829</div>
+            <h2 class="rise" style="--d: 120">Test plan</h2>
+          </div>
+          <div class="unit-card card rise" style="--d: 260">
+            <span class="eyebrow">Unit under test</span>
+            <span class="sig">validate_upload<span class="p">(data, max_bytes)</span></span>
+            <div class="meta">
+              <span class="chip mint">FR-4</span><span class="chip">Black-box</span><span class="chip">pytest 8.4</span><span class="chip">Python 3.12</span>
+              <span class="path">backend/app/validation.py</span>
+            </div>
+          </div>
+          <div class="technique rise" style="top: 498px; --d: 520">
+            <div class="t-head"><h4>Equivalence partitioning</h4><span>3 partitions</span></div>
+            <div class="bins">
+              <div class="bin ok pop" style="--d: 760"><span class="what">PNG · JPEG</span><span class="out">✓ accepted</span></div>
+              <div class="bin no pop" style="--d: 880"><span class="what">GIF · BMP · WEBP</span><span class="out">✗ unsupported_format</span></div>
+              <div class="bin no pop" style="--d: 1000"><span class="what">Non-image bytes</span><span class="out">✗ unsupported_format</span></div>
+            </div>
+          </div>
+          <div class="technique rise" style="top: 714px; --d: 1100">
+            <div class="t-head"><h4>Boundary values</h4><span>Limit is inclusive</span></div>
+            <div class="numline">
+              <div class="axis grow-x" style="--d: 1250"></div>
+              <div class="limit fade" style="--d: 1500"></div>
+              <div class="tick no pop" style="left: 5%; --d: 1400"><b>0 bytes</b><i></i></div>
+              <div class="tick ok pop" style="left: 62%; --d: 1600"><b>exactly the limit</b><i></i></div>
+              <div class="tick no pop" style="left: 88%; --d: 1750"><b>1 byte over</b><i></i></div>
+              <span class="caption">Default limit 20 MB · test images are generated in memory with Pillow</span>
+            </div>
+          </div>
+          <div class="plan-side">
+            <h4 class="section rise" style="--d: 400">Objectives</h4>
+            <ol class="objectives" data-stagger="130" data-base="500">
+              <li class="keyrow rise"><span class="keyrow-n">01</span><h5>Validate functionality</h5><p>Each input class gives the expected result.</p></li>
+              <li class="keyrow rise"><span class="keyrow-n">02</span><h5>Catch defects early</h5><p>Before upload bugs reach the model or the database.</p></li>
+              <li class="keyrow rise"><span class="keyrow-n">03</span><h5>Support safe changes</h5><p>Existing behavior stays checked when the code changes.</p></li>
+              <li class="keyrow rise"><span class="keyrow-n">04</span><h5>Document behavior</h5><p>The tests describe exactly what the gate allows.</p></li>
+            </ol>
+            <div class="codes rise" style="--d: 1100">
+              <span class="chip coral">unsupported_format</span><span class="chip coral">empty_file</span><span class="chip coral">too_large</span><span class="chip coral">corrupt_image</span>
+            </div>
+          </div>
+          <div class="suite" data-stagger="110" data-base="1300">
+            <div class="metric rise"><span class="label">Backend</span><span class="value" data-count="63"></span><span class="sub">API &amp; unit</span></div>
+            <div class="metric rise"><span class="label">Model</span><span class="value" data-count="20"></span><span class="sub">pipeline</span></div>
+            <div class="metric rise"><span class="label">Frontend</span><span class="value" data-count="45"></span><span class="sub">Vitest</span></div>
+            <div class="metric green rise"><span class="label">End-to-end</span><span class="value">E2E</span><span class="sub">Playwright, full workflow</span></div>
+          </div>
+        </section>
+
+        <!-- ======================================================== 15 test cases -->
+        <section class="slide s-testcases" data-id="testcases" data-ambient="soft" data-section="testing" data-speaker="jana">
+          <div class="head">
+            <div class="eyebrow rise">Software testing</div>
+            <h2 class="rise" style="--d: 120">Test cases and results</h2>
+          </div>
+          <div class="runner-card card rise" style="--d: 220" id="runner">
+            <div class="runner-head">
+              <span class="cmd"><b>$</b> python -m pytest tests/test_validation.py -v</span>
+              <span class="runner-count" id="runner-count"><b>0</b> / 11 passed</span>
+            </div>
+            <div class="runner-track"><div class="runner-fill"></div></div>
+            <table class="tc-table">
+              <thead><tr><th>ID</th><th>Input</th><th>Expected</th><th></th></tr></thead>
+              <tbody>
+                <tr data-runs="1"><td class="id">TC-1</td><td>Valid 12×9 PNG, generated in memory</td><td class="exp">Accepted as png, 12×9</td><td class="st"><span class="status">QUEUED</span></td></tr>
+                <tr data-runs="1"><td class="id">TC-2</td><td>Valid 12×9 JPEG</td><td class="exp">Accepted as jpeg, 12×9</td><td class="st"><span class="status">QUEUED</span></td></tr>
+                <tr data-runs="3"><td class="id">TC-3</td><td>GIF, BMP and WEBP images (3 runs)</td><td class="exp">Rejected · <code>unsupported_format</code></td><td class="st"><span class="status">QUEUED</span></td></tr>
+                <tr data-runs="1"><td class="id">TC-4</td><td>PDF bytes uploaded with an image name</td><td class="exp">Rejected · <code>unsupported_format</code></td><td class="st"><span class="status">QUEUED</span></td></tr>
+                <tr data-runs="1"><td class="id">TC-5</td><td>Empty file (0 bytes)</td><td class="exp">Rejected · <code>empty_file</code></td><td class="st"><span class="status">QUEUED</span></td></tr>
+                <tr data-runs="1"><td class="id">TC-6</td><td>PNG of N bytes, limit N then N−1</td><td class="exp">Accepted at N · <code>too_large</code> at N−1</td><td class="st"><span class="status">QUEUED</span></td></tr>
+                <tr data-runs="1"><td class="id">TC-7</td><td>PNG header + 20 MB of data</td><td class="exp">Rejected · <code>too_large</code>, names 20.0 MB</td><td class="st"><span class="status">QUEUED</span></td></tr>
+                <tr data-runs="2"><td class="id">TC-8</td><td>Valid PNG signature, truncated body</td><td class="exp">Rejected · <code>corrupt_image</code></td><td class="st"><span class="status">QUEUED</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="analysis" data-stagger="170" data-base="600">
+            <li class="keyrow rise"><span class="keyrow-n">01</span><h4>Checks file content</h4><p>Format comes from the file's magic number, so a renamed PDF is rejected (TC-4).</p></li>
+            <li class="keyrow rise"><span class="keyrow-n">02</span><h4>Size limit</h4><p>Exactly at the limit passes; one byte over fails (TC-6, TC-7).</p></li>
+            <li class="keyrow rise"><span class="keyrow-n">03</span><h4>Corrupt files</h4><p>A truncated PNG is caught when Pillow tries to decode it (TC-8).</p></li>
+            <li class="keyrow rise"><span class="keyrow-n">04</span><h4>Clear error codes</h4><p>Each rejection has its own code, which the UI turns into a clear message.</p></li>
+          </ol>
+        </section>
+
+        <!-- ======================================================== 16 comparison -->
+        <section class="slide s-compare" data-id="compare" data-ambient="glow" data-section="wrap" data-speaker="rithvik">
+          <div class="head">
+            <div class="eyebrow rise">Comparative products</div>
+            <h2 class="rise" style="--d: 120">Comparison with similar products</h2>
+          </div>
+          <div class="matrix" id="matrix"></div>
+          <p class="unique rise" style="--d: 1900"><span class="chip mint">What's different</span>TrueCell covers the whole workflow, from upload to a signed report, in one app that runs locally.</p>
+          <div class="footnote rise" style="--d: 2200">
+            <span>[1] PathAI, “PathAssist Derm” · [2] Paige, “AI Technology and Services” · [3] Google, “Path Foundation Model”</span>
+            <span>✓ yes · ◐ partial · — no</span>
+          </div>
+        </section>
+
+        <!-- ======================================================== 17 lessons -->
+        <section class="slide s-lessons" data-id="lessons" data-section="wrap" data-speaker="rithvik">
+          <div class="head">
+            <div class="eyebrow rise">Looking back</div>
+            <h2 class="rise" style="--d: 120">Lessons learned</h2>
+          </div>
+          <div class="lessons">
+            <div>
+              <div class="col-head rise" style="--d: 250"><span class="chip mint"><span class="dot"></span>Excelled</span><h3>Where we did well</h3></div>
+              <ol data-stagger="200" data-base="400">
+                <li class="keyrow rise"><span class="keyrow-n">01</span><h4>Traceability</h4><p>Every functional requirement maps to code and to a test that checks it.</p></li>
+                <li class="keyrow rise"><span class="keyrow-n">02</span><h4>Layered design</h4><p>We swapped in an in-memory store for the demo without touching the interface.</p></li>
+                <li class="keyrow rise"><span class="keyrow-n">03</span><h4>Careful data splitting</h4><p>A random split would have leaked near-copies of 63% of tissue test images. Grouping cut that to 0.7%.</p></li>
+              </ol>
+            </div>
+            <div class="struggle">
+              <div class="col-head rise" style="--d: 350"><span class="chip amber"><span class="dot"></span>Challenges</span><h3>Where we struggled</h3></div>
+              <ol data-stagger="200" data-base="500">
+                <li class="keyrow rise"><span class="keyrow-n">01</span><h4>Keeping documents consistent</h4><p>The proposal listed 10 FRs but the traceability matrix only 7, and a UC2 diagram was missing. Fixed through cross-document review.</p></li>
+                <li class="keyrow rise"><span class="keyrow-n">02</span><h4>Model relies on colour</h4><p>Without colour, accuracy drops to 91% on blood and 69% on tissue, so we treat the near-perfect scores as optimistic.</p></li>
+                <li class="keyrow rise"><span class="keyrow-n">03</span><h4>Limited demo scope</h4><p>Login, database and live inference are stand-ins in the demo. We documented each trade-off.</p></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== 18 conclusion -->
+        <section class="slide s-conclusion" data-id="conclusion" data-ambient="off" data-section="wrap" data-speaker="rithvik">
+          <div class="paper fade">
+            <div class="paper-inner">
+              <div class="eyebrow rise" style="--d: 200">Conclusion</div>
+              <h2 class="rise" style="--d: 320">Thank you<br /><span>Any questions?</span></h2>
+            </div>
+            <ol class="recap" data-stagger="150" data-base="700">
+              <li class="rise"><span class="n">What we built</span><h4>A working prototype</h4><p>Regions, confidence scores and threshold flags, plus annotations and signed, exportable reports.</p></li>
+              <li class="rise"><span class="n">How we tested it</span><h4>All tests passing</h4><p>11 of 11 unit tests, plus 128 other automated tests and an end-to-end run of the full workflow.</p></li>
+              <li class="rise"><span class="n">Future work</span><h4>Toward real use</h4><p>Real login and database, live inference, and data split by patient.</p></li>
+            </ol>
+            <footer class="paper-foot rise" style="--d: 1500">
+              <span>TrueCell · Team 02 · github.com/yafi-s/TrueCell</span>
+              <span>Not a medical device. For coursework demonstration only.</span>
+            </footer>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <aside class="notes-drawer" id="notes-drawer" aria-live="polite"></aside>
+    <div class="help" id="help">← → navigate · F fullscreen · S speaker view · N notes · R replay</div>
+
+    <script src="assets/showcase.js?v=3"></script>
+    <script src="notes.js?v=3"></script>
+    <script src="deck.js?v=3"></script>
+  </body>
+</html>
